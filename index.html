@@ -137,7 +137,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .now{display:inline-block;background:var(--y);color:#111;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:3px}
 
 /* showreel */
-.reel{max-width:1000px;background:#0c0c0c;border:1px solid #2e2e2e;border-radius:14px;padding:10px;box-shadow:0 30px 60px -30px #000}
+.reel{background:#0c0c0c;border:1px solid #2e2e2e;border-radius:14px;padding:10px;box-shadow:0 30px 60px -30px #000}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
 
 /* skills & services */
@@ -178,7 +178,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .edu h3{margin:6px 0 4px;font-size:22px;line-height:1.25}
 .edu p{margin:0;color:var(--mute)}
 .edu .dept{color:var(--y);font-weight:700;font-size:18px;margin:2px 0 6px}
-.edu .kick+.edu,#egitim .kick{margin-bottom:0}
+
 
 /* contact */
 .contact{background:var(--y);color:#111}
@@ -287,7 +287,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 
 /* hero: a soft yellow key light that follows the pointer, the monitor turns toward it */
 #top{position:relative;isolation:isolate}
-#top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx,75%) var(--my,35%),rgba(255,229,0,.09),transparent 62%)}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(240px circle at var(--mx,75%) var(--my,35%),rgba(255,229,0,.08),transparent 70%)}
 .mon{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .screen img{transform:scale(1.07) translate(var(--px,0px),var(--py,0px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
@@ -374,6 +374,29 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 @media(max-width:700px){.acc-th{display:none}.acc>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:22px 2px}.acc-x{width:46px;height:46px}.acc-x::before,.acc-x::after{width:18px}}
 @media(prefers-reduced-motion:reduce){.acc::details-content{transition:none}}
 
+/* copy buttons: black label, check-mark burst */
+.ci button span{display:inline;color:#111;font-size:inherit}
+.burst{position:fixed;z-index:120;width:0;height:0;pointer-events:none}
+.burst svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:var(--y);padding:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:pop .8s cubic-bezier(.2,.9,.2,1.2) forwards}
+.burst path{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:tick .35s .12s ease-out forwards}
+.burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--y);transform:rotate(var(--a)) translateX(0);animation:spark .65s cubic-bezier(.2,.7,.2,1) forwards}
+.contact .burst i,.burst i:nth-child(odd){background:#111}
+.burst i:nth-child(odd){background:#fff}
+@keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.15);opacity:1}55%{transform:scale(1)}100%{transform:scale(1) translateY(-16px);opacity:0}}
+@keyframes tick{to{stroke-dashoffset:0}}
+@keyframes spark{0%{transform:rotate(var(--a)) translateX(10px) scale(1);opacity:1}100%{transform:rotate(var(--a)) translateX(46px) scale(.2);opacity:0}}
+
+/* centred competencies */
+.kw h3{text-align:center}
+.kw ul{justify-content:center;max-width:980px;margin-inline:auto}
+
+/* our own pointer: a yellow arrow; over anything clickable it turns black with a yellow edge */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 8.2-7.4 2.1L10.4 21z' fill='%23ffe500' stroke='%23111' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+  a,button,summary,label,[role=button],.w button,.v button,.rp{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 8.2-7.4 2.1L10.4 21z' fill='%23111' stroke='%23ffe500' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3.2' fill='%23ffe500'/%3E%3C/svg%3E") 4 3,pointer}
+  .w button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3l17 8.2-7.4 2.1L10.4 21z' fill='%23111' stroke='%23ffe500' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='5.5' fill='%23ffe500'/%3E%3Cpath d='M18.5 21h5M21 18.5v5' stroke='%23111' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 4 3,zoom-in}
+}
+
 /* ---------- editorial layer: section labels, serif accents, statement, floating nav, slate intro ---------- */
 em{font-style:normal}
 h1 em,h2 em,.role em,.state em{color:var(--y)}
@@ -398,7 +421,9 @@ h2{color:var(--ink);font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:15
 
 /* about: a statement that lights up word by word as it scrolls past */
 .state{font-size:clamp(26px,3.5vw,48px);line-height:1.18;font-weight:600;letter-spacing:-.028em;max-width:21em;margin:0 0 clamp(40px,6vw,80px);text-wrap:pretty}
-.scrub .wd{opacity:.16;transition:opacity .2s linear}
+.scrub .wd{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.scrub .wi{display:inline-block;transform:translateY(108%);transition:transform .8s cubic-bezier(.2,.7,.2,1) var(--wd,0s)}
+.scrub.play .wi{transform:none}
 .about h2{font-size:clamp(28px,3.2vw,42px);max-width:9em}
 .about p:first-child{font-weight:400;color:inherit}
 
@@ -424,22 +449,28 @@ html{scroll-padding-top:84px}
 
 /* slate intro: CSS alone plays it and takes it away, so it can never get stuck */
 #intro{display:none}
-.js:not(.seen){--intro:1.2s}
-.js:not(.seen) #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#0c0c0c;animation:introOut .85s 1.1s cubic-bezier(.76,0,.24,1) forwards}
+.js:not(.seen){--intro:1.75s}
+.js:not(.seen) #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#0c0c0c;animation:introOut .85s 1.65s cubic-bezier(.76,0,.24,1) forwards}
 @keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
-.in-c{display:grid;justify-items:center;gap:16px}
-.in-l{font:800 clamp(64px,11vw,132px)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y);animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
-.in-tc{color:var(--mute);font-size:15px}
-.in-bar{width:200px;height:2px;background:#2a2a2a;overflow:hidden}
-.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1s cubic-bezier(.6,0,.2,1) forwards}
+.in-c{display:grid;justify-items:center;gap:18px;width:min(560px,84vw)}
+.in-mon{width:100%;background:#000;border:1px solid #2e2e2e;border-radius:12px;padding:8px;animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+.in-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);padding:0 4px 7px}
+.in-top .rec{color:#fff;font-size:12px}
+.in-scr{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#111}
+.in-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:cut .01s calc(.25s + var(--i)*.12s) forwards}
+@keyframes cut{to{opacity:1}}
+.in-name{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,12,12,.55);font:800 clamp(56px,11vw,110px)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y);opacity:0;animation:cut .01s 1.35s forwards}
+.in-tc{color:var(--mute);font-size:13px}
+.in-bar{width:100%;height:2px;background:#2a2a2a;overflow:hidden}
+.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1.45s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media(max-width:700px){.links a{flex:none}nav{border-radius:20px}nav .wrap{padding:6px 8px 0 16px}html{scroll-padding-top:124px}}
-@media(prefers-reduced-motion:reduce){.scrub .wd{opacity:1}.dot{animation:none}#intro{display:none!important}}
+@media(prefers-reduced-motion:reduce){.scrub .wi{transform:none}.dot{animation:none}#intro{display:none!important}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in-c"><span class="in-l">HCB</span><span class="tc in-tc">00:00:00:00</span><span class="in-bar"><i></i></span></div></div>
+<div id="intro" aria-hidden="true"><div class="in-c"><div class="in-mon"><div class="in-top"><span class="rec"><i></i>REC</span><span class="tc in-tc">00:00:00:00</span></div><div class="in-scr"><img src="img/intro/1.jpg" alt="" style="--i:0"><img src="img/intro/2.jpg" alt="" style="--i:1"><img src="img/intro/3.jpg" alt="" style="--i:2"><img src="img/intro/4.jpg" alt="" style="--i:3"><img src="img/intro/5.jpg" alt="" style="--i:4"><img src="img/intro/6.jpg" alt="" style="--i:5"><img src="img/intro/7.jpg" alt="" style="--i:6"><img src="img/intro/8.jpg" alt="" style="--i:7"><img src="img/intro/9.jpg" alt="" style="--i:8"><span class="in-name">HCB</span></div></div><span class="in-bar"><i></i></span></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
@@ -485,9 +516,8 @@ html{scroll-padding-top:84px}
 </div></header>
 
 <section class="brands" aria-label="Markalar / Brands"><div class="wrap">
-  <p class="kick"><span lang="tr">Birlikte çalıştığım markalar</span><span lang="en">Brands I have worked with</span></p>
   <ul class="bl">
-    <li><a href="#video-kurgu"><b>Evrensel Gazetesi</b><small><span lang="tr">Video kurgu · Canlı yayın · Yayın tasarımı</span><span lang="en">Video editing · Live production · Editorial design</span></small><i aria-hidden="true">→</i></a></li>
+    <li><a href="#video-kurgu"><b>Evrensel Gazetesi</b><small><span lang="tr">Video kurgu · Canlı yayın · Kapak tasarımı</span><span lang="en">Video editing · Live production · Cover design</span></small><i aria-hidden="true">→</i></a></li>
     <li><a href="#youtube-kapak"><b>Anatolian Soundworks</b><small><span lang="tr">YouTube kapak tasarımı</span><span lang="en">YouTube thumbnail design</span></small><i aria-hidden="true">→</i></a></li>
     <li><a href="#burmak"><b>Burmak Hidrolik</b><small><span lang="tr">Kurumsal kimlik · Web sitesi</span><span lang="en">Brand identity · Website</span></small><i aria-hidden="true">→</i></a></li>
     <li><a href="#net-yapi"><b>Net Yapı</b><small><span lang="tr">Kurumsal kimlik · Web sitesi</span><span lang="en">Brand identity · Website</span></small><i aria-hidden="true">→</i></a></li>
@@ -516,7 +546,7 @@ html{scroll-padding-top:84px}
 </div></section>
 
 <section class="band alt-bg" id="yetenekler"><div class="wrap">
-  <p class="kick"><b>02</b><span lang="tr">Yetenekler ve hizmetler</span><span lang="en">Skills &amp; services</span></p>
+  <p class="kick"><b>02</b><span lang="tr">Yetenekler</span><span lang="en">Skills</span></p>
   <h2><span lang="tr">Neler yapıyorum, <em>hangi araçlarla</em></span><span lang="en">What I do, <em>and the tools I use</em></span></h2>
   <div class="svc">
     <a class="sv" href="#video-kurgu"><span class="n tc">01</span>
@@ -633,6 +663,7 @@ html{scroll-padding-top:84px}
 
 <section class="band alt-bg" id="egitim"><div class="wrap">
   <p class="kick"><b>04</b><span lang="tr">Eğitim</span><span lang="en">Education</span></p>
+  <h2><span lang="tr">Okul ve <em>bölüm</em></span><span lang="en">School and <em>degree</em></span></h2>
   <div class="edu">
     <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p class="dept" lang="tr">Radyo, Televizyon ve Sinema</p><p class="dept" lang="en">Radio, Television and Cinema</p><p lang="tr">İletişim Fakültesi · Kocaeli</p><p lang="en">Faculty of Communication · Kocaeli</p></div>
     <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p class="dept" lang="tr">Web Tasarım</p><p class="dept" lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
@@ -692,7 +723,7 @@ html{scroll-padding-top:84px}
   </details>
 
   <details class="wg acc" id="yayin-tasarimi">
-    <summary class="wh"><h3><span lang="tr">Yayın tasarımı</span><span lang="en">Editorial design</span><span class="co">Evrensel Gazetesi</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <summary class="wh"><h3><span lang="tr">Kapak tasarımları</span><span lang="en">Cover design</span><span class="co">Evrensel Gazetesi</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
     <div class="acc-d"><p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p></div>
     <div class="wgrid pt">
@@ -797,8 +828,8 @@ html{scroll-padding-top:84px}
     <p lang="en">For video editing, broadcast graphics, graphic design or brand identity work, reach me by email or on LinkedIn.</p>
   </div>
   <div class="clist">
-    <div class="ci"><div><span lang="tr">E-posta</span><span lang="en">Email</span><a href="mailto:hasancanbilicii@gmail.com">hasancanbilicii@gmail.com</a></div><button id="copy"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></div>
-    <div class="ci"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">linkedin.com/in/hasancanbilici</a></div></div>
+    <div class="ci"><div><span lang="tr">E-posta</span><span lang="en">Email</span><a href="mailto:hasancanbilicii@gmail.com">hasancanbilicii@gmail.com</a></div><button data-copy="hasancanbilicii@gmail.com"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></div>
+    <div class="ci"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">linkedin.com/in/hasancanbilici</a></div><button data-copy="https://www.linkedin.com/in/hasancanbilici"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></div>
   </div>
 </div></section>
 
@@ -868,8 +899,15 @@ document.getElementById("play-reel").addEventListener("click",e=>{e.preventDefau
   v.scrollIntoView({behavior:still?"auto":"smooth",block:"center"});history.replaceState(null,"",location.search+"#showreel");v.play().catch(()=>{})});
 
 /* copy email */
-const cb=document.getElementById("copy");
-cb.addEventListener("click",async()=>{const old=cb.innerHTML;try{await navigator.clipboard.writeText("hasancanbilicii@gmail.com");cb.textContent=root.dataset.l=="en"?"Copied":"Kopyalandı"}catch(e){cb.textContent=root.dataset.l=="en"?"Select it above":"Yukarıdan seçin"}setTimeout(()=>cb.innerHTML=old,1800)});
+/* a check mark pops where the copy happened */
+const burst=(x,y)=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'+Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg"></i>`).join("");
+  document.body.appendChild(b);setTimeout(()=>b.remove(),900)};
+document.querySelectorAll(".ci button[data-copy]").forEach(cb=>cb.addEventListener("click",async e=>{const old=cb.innerHTML;
+  try{await navigator.clipboard.writeText(cb.dataset.copy);cb.textContent=root.dataset.l=="en"?"Copied":"Kopyalandı";
+    const r=cb.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}
+  catch(err){cb.textContent=root.dataset.l=="en"?"Select it":"Elle seçin"}
+  setTimeout(()=>cb.innerHTML=old,1800)}));
 
 /* work lightbox */
 const lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbp=lb.querySelector("p");
@@ -958,7 +996,7 @@ document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("play")
 if(!still)document.querySelectorAll(".stats b").forEach(b=>{
   setTimeout(()=>{const txt=b.textContent,m=txt.match(/[\d.]+/);if(!m)return;const target=+m[0].replace(/\./g,""),pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:1650)});
+    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:2200)});
 
 
 /* works accordion: count + thumbnails on each row, and any #link into a closed row opens it first */
@@ -975,21 +1013,17 @@ if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
 const intro=document.getElementById("intro");
 if(intro&&!root.classList.contains("seen")){const t=intro.querySelector(".in-tc"),t0=performance.now();
   const p=n=>String(n).padStart(2,"0");
-  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),25);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1100)requestAnimationFrame(run)};requestAnimationFrame(run);
-  setTimeout(()=>intro.remove(),2400)}
+  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),40);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1650)requestAnimationFrame(run)};requestAnimationFrame(run);
+  setTimeout(()=>intro.remove(),2900)}
 
 /* statement lights up word by word with the scroll */
 const scrubs=[...document.querySelectorAll(".scrub")];
 const wrapWords=el=>{[...el.childNodes].forEach(n=>{
-  if(n.nodeType==3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement("span");s.className="wd";s.textContent=w;f.append(s)}});n.replaceWith(f)}
+  if(n.nodeType==3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement("span");s.className="wd";const t=document.createElement("span");t.className="wi";t.textContent=w;s.append(t);f.append(s)}});n.replaceWith(f)}
   else if(n.nodeType==1)wrapWords(n)})};
-if(!still){scrubs.forEach(wrapWords);
-  let ticking=false;
-  const paint=()=>{ticking=false;scrubs.forEach(el=>{const r=el.getBoundingClientRect();if(!r.height||r.bottom<-50||r.top>innerHeight+50)return;
-    const prog=Math.min(Math.max((innerHeight*.88-r.top)/(r.height+innerHeight*.42),0),1);const ws=el.querySelectorAll(".wd"),lit=prog*ws.length*1.12;
-    ws.forEach((w,i)=>{w.style.opacity=(.16+.84*Math.min(Math.max(lit-i,0),1)).toFixed(2)})})};
-  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}},{passive:true});
-  addEventListener("resize",paint);document.getElementById("l-tr").addEventListener("click",()=>setTimeout(paint));document.getElementById("l-en").addEventListener("click",()=>setTimeout(paint));paint()}
+if(!still){scrubs.forEach(el=>{wrapWords(el);el.querySelectorAll(".wi").forEach((w,i)=>w.style.setProperty("--wd",(i*.028).toFixed(3)+"s"))});
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("play");so.unobserve(e.target)}}),{threshold:.25});
+  scrubs.forEach(el=>so.observe(el))}
 
 /* showreel: our own play card first, the native controls once it is running */
 {const reel=document.querySelector(".reel"),v=reel&&reel.querySelector("video"),b=reel&&reel.querySelector(".rp");
