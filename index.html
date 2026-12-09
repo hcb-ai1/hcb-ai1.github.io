@@ -201,7 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wh h3 .co{color:var(--y);font-weight:600;font-size:16px;display:block;margin-top:2px}
 .wh p{margin:0;color:var(--mute);font-size:15px;max-width:34em}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.wgrid.pt{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));max-width:680px}
+.wgrid.pt{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.wgrid.pt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wgrid.sq{grid-template-columns:repeat(5,minmax(0,1fr))}
 .wgrid.sq.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wgrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -663,8 +664,10 @@ html{scroll-padding-top:84px}
 
   <div class="wg" id="yayin-tasarimi">
     <div class="wh"><h3><span lang="tr">Yayın tasarımı</span><span lang="en">Editorial design</span><span class="co">Evrensel Gazetesi</span></h3>
-      <p lang="tr">Basılı yayın için özel ek kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">A special supplement cover and a full-page subscription ad for print.</p></div>
+      <p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p></div>
     <div class="wgrid pt">
+      <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza-2025.jpg"><img src="img/work/evrensel-ek-altin-koza-2025-k.jpg" alt="Evrensel özel eki kapağı: 32. Uluslararası Adana Altın Koza Film Festivali, Adana'da film mevsimi; kamera üzerinde zeytin dalı tutan güvercin" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">32. Altın Koza Film Festivali · 18 Eylül 2025</span><span lang="en">32nd Golden Boll Film Festival · 18 Sep 2025</span></figcaption></figure>
+      <figure class="w"><button data-full="img/work/evrensel-almanak-2023-kapak.jpg"><img src="img/work/evrensel-almanak-2023-kapak-k.jpg" alt="Evrensel Almanak 2023 kapağı: yırtık kâğıt kolajında yılın eylem ve deprem fotoğrafları" loading="lazy"></button><figcaption><b lang="tr">Almanak 2023 kapağı</b><b lang="en">Almanac 2023 cover</b><br><span lang="tr">Yıl sonu eki · 30 Aralık 2023</span><span lang="en">Year-end supplement · 30 Dec 2023</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza.jpg"><img src="img/work/evrensel-ek-altin-koza-k.jpg" alt="Evrensel özel eki kapağı: Sinema Adana'da, Umut ve dayanışma" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">31. Altın Koza Film Festivali · 16 Eylül 2024</span><span lang="en">31st Golden Boll Film Festival · 16 Sep 2024</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-almanak-abone.jpg"><img src="img/work/evrensel-almanak-abone-k.jpg" alt="Evrensel'e abone ol, almanak arka sayfa ilanı" loading="lazy"></button><figcaption><b lang="tr">Almanak arka sayfa</b><b lang="en">Almanac back page</b><br><span lang="tr">Dijital abonelik ilanı</span><span lang="en">Digital subscription ad</span></figcaption></figure>
     </div>
