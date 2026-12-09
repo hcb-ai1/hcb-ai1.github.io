@@ -33,7 +33,7 @@ if(!L){var ls=navigator.languages||[navigator.language||""],tz="";try{tz=Intl.Da
 if(L=="en"){document.documentElement.dataset.l="en";document.documentElement.lang="en"}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a personal site for a video editor, confident and warm
    IDEA his edit suite at night: a program monitor and an NLE timeline, in the black and yellow of his CV
@@ -177,6 +177,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .edu .tc{color:var(--y);font-size:15px}
 .edu h3{margin:6px 0 4px;font-size:22px;line-height:1.25}
 .edu p{margin:0;color:var(--mute)}
+.edu .dept{color:var(--y);font-weight:700;font-size:18px;margin:2px 0 6px}
+.edu .kick+.edu,#egitim .kick{margin-bottom:0}
 
 /* contact */
 .contact{background:var(--y);color:#111}
@@ -294,12 +296,6 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 .hero h1 span+span{animation-delay:.09s}.role{animation-delay:.2s}.lede{animation-delay:.28s}.cta{animation-delay:.36s}.stats{animation-delay:.44s}
 .mon{animation:monin 1.2s .15s cubic-bezier(.2,.7,.2,1) backwards}
 
-/* marquee */
-.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--bg2)}
-.mt{display:flex;align-items:center;width:max-content;will-change:transform}
-.mq .i{font:800 clamp(34px,5.2vw,68px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.3px #5c5c5c;padding:0 .3em;white-space:nowrap;transition:color .35s,-webkit-text-stroke-color .35s}
-.mq .i:hover{color:var(--y);-webkit-text-stroke-color:var(--y)}
-.mq .s{color:var(--y);font-size:clamp(18px,2.2vw,28px)}
 
 /* scroll reveal (only when JS runs; removed again once shown so hovers stay snappy) */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -320,34 +316,68 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 
 /* meters fill and timeline clips lay in when they come into view */
 .js .sk .meter i.on{background:#3a3a3a;transition:background .25s}
-.js .sk.in .meter i.on{background:var(--y)}
-.js .sk.in .meter i:nth-child(2){transition-delay:.08s}.js .sk.in .meter i:nth-child(3){transition-delay:.16s}.js .sk.in .meter i:nth-child(4){transition-delay:.24s}.js .sk.in .meter i:nth-child(5){transition-delay:.32s}
+.js .sk.play .meter i.on{background:var(--y)}
+.js .sk.play .meter i:nth-child(2){transition-delay:.08s}.js .sk.play .meter i:nth-child(3){transition-delay:.16s}.js .sk.play .meter i:nth-child(4){transition-delay:.24s}.js .sk.play .meter i:nth-child(5){transition-delay:.32s}
 .js .tl .clip{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.js .tl.in .clip{transform:none}
+.js .tl.play .clip{transform:none}
 .js .tl .clip:nth-child(2){transition-delay:.2s}.js .tl .clip:nth-child(3){transition-delay:.4s}
-.js .tl .ph{opacity:0;transition:opacity .4s 1.3s}.js .tl.in .ph{opacity:1}
+.js .tl .ph{opacity:0;transition:opacity .4s 1.3s}.js .tl.play .ph{opacity:1}
 
-/* cursor companion: a yellow ring that trails the pointer and says what a click will do */
-.cur{position:fixed;left:0;top:0;z-index:60;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--y);border-radius:50%;pointer-events:none;display:grid;place-items:center;opacity:0;transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1),background .3s,opacity .3s,border-color .3s}
-.cur.on{opacity:1}
-.cur.link{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(255,229,0,.1)}
-.cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--y);border-color:var(--y)}
-.cur span{font:800 13px/1 Inter,sans-serif;color:#111;opacity:0;transition:opacity .2s;white-space:nowrap}
-.cur.big span{opacity:1}
-.cur.down{transform:scale(.85)}
 
 @media(prefers-reduced-motion:reduce){
   .js .rv{opacity:1;transform:none;transition:none}
   .hero h1 span,.role,.lede,.cta,.stats,.mon{animation:none}
   .js .tl .clip{transform:none;transition:none}.js .tl .ph{opacity:1}
   .js .sk .meter i.on{background:var(--y)}
-  .cur{display:none}}
+  }
+
+/* brand strip */
+.brands{padding:clamp(28px,4vw,48px) max(5vw,16px);border-block:1px solid var(--line);background:var(--bg2)}
+.brands .kick{margin-bottom:18px}
+.bl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bl li+li{border-left:1px solid var(--line)}
+.bl a{position:relative;display:flex;flex-direction:column;gap:8px;min-height:128px;padding:20px 20px 18px;text-decoration:none;color:#9a9a95;transition:color .3s,background .3s}
+.bl b{font-size:clamp(18px,1.6vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.bl small{font-size:13px;color:var(--mute);line-height:1.4}
+.bl i{font-style:normal;color:var(--y);font-weight:700;margin-top:auto;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.bl a:hover,.bl a:focus-visible{color:var(--ink);background:#242424;outline:none}
+.bl a:hover i,.bl a:focus-visible i{opacity:1;transform:none}
+@media(max-width:900px){.bl{grid-template-columns:minmax(0,1fr)}.bl li+li{border-left:0;border-top:1px solid var(--line)}
+  .bl a{min-height:0;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:16px 18px}.bl small{flex:1}.bl i{margin:0;opacity:1;transform:none}}
+
+/* works: one row per category, opens in place */
+:root{interpolate-size:allow-keywords}
+#showreel{margin-bottom:clamp(36px,5vw,60px)}
+.acc{margin-top:0;border-top:1px solid var(--line)}
+.acc:last-of-type{border-bottom:1px solid var(--line)}
+.acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:28px;margin:0;padding:28px 4px;border:0}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary h3{transition:color .25s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.acc>summary:hover h3{color:var(--y);transform:translateX(8px)}
+.acc>summary:focus-visible{outline:2px solid var(--y);outline-offset:4px;border-radius:8px}
+.acc-th{display:flex;padding-left:18px}
+.acc-th img{width:76px;height:52px;object-fit:cover;object-position:50% 20%;border-radius:7px;border:2px solid var(--bg);margin-left:-22px;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1),margin .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.acc>summary:hover .acc-th img{margin-left:6px;transform:none}
+.acc[open] .acc-th{opacity:0;transition:opacity .3s}
+.acc-n{font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap;letter-spacing:.04em}
+.acc-x{position:relative;width:56px;height:56px;border-radius:50%;border:1px solid #444;transition:background .3s,border-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.acc-x::before,.acc-x::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:background .3s}
+.acc-x::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc>summary:hover .acc-x{border-color:var(--y)}
+.acc[open] .acc-x{background:var(--y);border-color:var(--y);transform:rotate(135deg)}
+.acc[open] .acc-x::before,.acc[open] .acc-x::after{background:#111}
+.acc::details-content{block-size:0;overflow:clip;transition:block-size .6s cubic-bezier(.2,.7,.2,1),content-visibility .6s allow-discrete}
+.acc[open]::details-content{block-size:auto}
+.acc-b{padding:0 0 44px}
+.acc-d{margin:0 0 20px;color:var(--mute);max-width:42em;font-size:15.5px}
+.acc-d p{margin:0}
+@media(max-width:700px){.acc-th{display:none}.acc>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:22px 2px}.acc-x{width:46px;height:46px}.acc-x::before,.acc-x::after{width:18px}}
+@media(prefers-reduced-motion:reduce){.acc::details-content{transition:none}}
 
 /* ---------- editorial layer: section labels, serif accents, statement, floating nav, slate intro ---------- */
 em{font-style:normal}
-h1 em,h2 em,.role em,.state em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--y)}
+h1 em,h2 em,.role em,.state em{color:var(--y)}
 h2{color:var(--ink);font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:15em}
-h2 em{font-size:1.1em;line-height:.9}
 .kick{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .kick b{color:var(--y);font-weight:600;display:inline-flex;align-items:center;gap:12px}
 .kick b::after{content:"";width:32px;height:1px;background:#4a4a4a}
@@ -361,7 +391,6 @@ h2 em{font-size:1.1em;line-height:.9}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,229,0,0)}100%{box-shadow:0 0 0 0 rgba(255,229,0,0)}}
 .hero h1{font-size:clamp(50px,7.6vw,108px);letter-spacing:-.05em;line-height:.93}
 .role{color:var(--ink);font-weight:600}
-.role em{font-size:1.14em}
 .hk{animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
 .hk{--ad:0s}.hero h1 span{--ad:.06s}.hero h1 span+span{--ad:.14s}.role{--ad:.24s}.lede{--ad:.32s}.cta{--ad:.4s}.stats{--ad:.48s}
 .hk,.hero h1 span,.role,.lede,.cta,.stats{animation-delay:calc(var(--intro,0s) + var(--ad,0s))}
@@ -369,7 +398,6 @@ h2 em{font-size:1.1em;line-height:.9}
 
 /* about: a statement that lights up word by word as it scrolls past */
 .state{font-size:clamp(26px,3.5vw,48px);line-height:1.18;font-weight:600;letter-spacing:-.028em;max-width:21em;margin:0 0 clamp(40px,6vw,80px);text-wrap:pretty}
-.state em{font-size:1.08em}
 .scrub .wd{opacity:.16;transition:opacity .2s linear}
 .about h2{font-size:clamp(28px,3.2vw,42px);max-width:9em}
 .about p:first-child{font-weight:400;color:inherit}
@@ -456,10 +484,16 @@ html{scroll-padding-top:84px}
   </div>
 </div></header>
 
-<div class="mq" aria-hidden="true">
-  <div class="mt" lang="tr"><span class="i">Video Kurgu</span><span class="s">✦</span><span class="i">Post-Prodüksiyon</span><span class="s">✦</span><span class="i">Canlı Yayın Grafikleri</span><span class="s">✦</span><span class="i">Grafik Tasarım</span><span class="s">✦</span><span class="i">Kurumsal Kimlik</span><span class="s">✦</span><span class="i">Yayın Tasarımı</span><span class="s">✦</span><span class="i">Renk ve Ses</span><span class="s">✦</span></div>
-  <div class="mt" lang="en"><span class="i">Video Editing</span><span class="s">✦</span><span class="i">Post-Production</span><span class="s">✦</span><span class="i">Broadcast Graphics</span><span class="s">✦</span><span class="i">Graphic Design</span><span class="s">✦</span><span class="i">Brand Identity</span><span class="s">✦</span><span class="i">Editorial Design</span><span class="s">✦</span><span class="i">Colour &amp; Sound</span><span class="s">✦</span></div>
-</div>
+<section class="brands" aria-label="Markalar / Brands"><div class="wrap">
+  <p class="kick"><span lang="tr">Birlikte çalıştığım markalar</span><span lang="en">Brands I have worked with</span></p>
+  <ul class="bl">
+    <li><a href="#video-kurgu"><b>Evrensel Gazetesi</b><small><span lang="tr">Video kurgu · Canlı yayın · Yayın tasarımı</span><span lang="en">Video editing · Live production · Editorial design</span></small><i aria-hidden="true">→</i></a></li>
+    <li><a href="#youtube-kapak"><b>Anatolian Soundworks</b><small><span lang="tr">YouTube kapak tasarımı</span><span lang="en">YouTube thumbnail design</span></small><i aria-hidden="true">→</i></a></li>
+    <li><a href="#burmak"><b>Burmak Hidrolik</b><small><span lang="tr">Kurumsal kimlik · Web sitesi</span><span lang="en">Brand identity · Website</span></small><i aria-hidden="true">→</i></a></li>
+    <li><a href="#net-yapi"><b>Net Yapı</b><small><span lang="tr">Kurumsal kimlik · Web sitesi</span><span lang="en">Brand identity · Website</span></small><i aria-hidden="true">→</i></a></li>
+    <li><a href="#vaillant-market"><b>Vaillant Market</b><small><span lang="tr">Kurumsal kimlik · E-ticaret</span><span lang="en">Brand identity · E-commerce</span></small><i aria-hidden="true">→</i></a></li>
+  </ul>
+</div></section>
 
 <section class="band" id="hakkimda"><div class="wrap">
   <p class="kick"><b>01</b><span lang="tr">Hakkımda</span><span lang="en">About</span></p>
@@ -599,26 +633,15 @@ html{scroll-padding-top:84px}
 
 <section class="band alt-bg" id="egitim"><div class="wrap">
   <p class="kick"><b>04</b><span lang="tr">Eğitim</span><span lang="en">Education</span></p>
-  <h2><span lang="tr">Radyo, Televizyon ve <em>Sinema</em></span><span lang="en">Radio, Television and <em>Cinema</em></span></h2>
   <div class="edu">
-    <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p lang="tr">İletişim Fakültesi · Radyo, Televizyon ve Sinema</p><p lang="en">Faculty of Communication · Radio, Television and Cinema</p><p>Kocaeli</p></div>
-    <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p lang="tr">Web Tasarım</p><p lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
+    <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p class="dept" lang="tr">Radyo, Televizyon ve Sinema</p><p class="dept" lang="en">Radio, Television and Cinema</p><p lang="tr">İletişim Fakültesi · Kocaeli</p><p lang="en">Faculty of Communication · Kocaeli</p></div>
+    <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p class="dept" lang="tr">Web Tasarım</p><p class="dept" lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
   </div>
 </div></section>
 
 <section class="band" id="calismalar"><div class="wrap">
   <p class="kick"><b>05</b><span lang="tr">Çalışmalar</span><span lang="en">Work</span></p>
   <h2><span lang="tr">Seçili <em>işler</em></span><span lang="en">Selected <em>work</em></span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
-  <div class="wcat" role="navigation" aria-label="Çalışma kategorileri / Work categories">
-    <a href="#showreel">Showreel</a>
-    <a href="#video-kurgu"><span lang="tr">Video kurgu</span><span lang="en">Video editing</span></a>
-    <a href="#vmix-overlay"><span lang="tr">vMix overlay</span><span lang="en">vMix overlays</span></a>
-    <a href="#youtube-kapak"><span lang="tr">YouTube kapakları</span><span lang="en">YouTube thumbnails</span></a>
-    <a href="#yayin-tasarimi"><span lang="tr">Yayın tasarımı</span><span lang="en">Editorial design</span></a>
-    <a href="#kurumsal-kimlik"><span lang="tr">Kurumsal kimlik</span><span lang="en">Brand identity</span></a>
-    <a href="#yapay-zeka"><span lang="tr">Yapay zekâ görselleri</span><span lang="en">AI imagery</span></a>
-    <a href="#web-tasarim"><span lang="tr">Web tasarım</span><span lang="en">Web design</span></a>
-  </div>
 
   <div class="wg" id="showreel">
     <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:52 · Evrensel Gazetesi</span><span lang="en">1:52 · Evrensel newspaper</span></span></h3>
@@ -631,51 +654,60 @@ html{scroll-padding-top:84px}
     </div>
   </div>
 
-  <div class="wg" id="video-kurgu">
-    <div class="wh"><h3><span lang="tr">Video kurgu · Haber ve açıklayıcı videolar</span><span lang="en">Video editing · News and explainer videos</span><span class="co"><span lang="tr">Evrensel Gazetesi YouTube kanalı</span><span lang="en">Evrensel newspaper YouTube channel</span></span></h3>
-      <p lang="tr">Evrensel'in YouTube kanalı için kurguladığım haber, gündem ve açıklayıcı video örnekleri.</p><p lang="en">Examples of news, current-affairs and explainer videos I edited for Evrensel's YouTube channel.</p></div>
+  <details class="wg acc" id="video-kurgu">
+    <summary class="wh"><h3><span lang="tr">Video kurgu · Haber ve açıklayıcı videolar</span><span lang="en">Video editing · News and explainer videos</span><span class="co"><span lang="tr">Evrensel Gazetesi YouTube kanalı</span><span lang="en">Evrensel newspaper YouTube channel</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Evrensel'in YouTube kanalı için kurguladığım haber, gündem ve açıklayıcı video örnekleri.</p><p lang="en">Examples of news, current-affairs and explainer videos I edited for Evrensel's YouTube channel.</p></div>
     <div class="wgrid vids">
       <figure class="v"><button class="yt" data-id="Wjvue5SxUSQ"><img src="img/work/yt-Wjvue5SxUSQ.jpg" alt="Video kapağı: Rahmi Koç'un fıkrasında 57 yıllık yağma gizli" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Rahmi Koç’un fıkrasında 57 yıllık yağma gizli</b><br><a href="https://youtu.be/Wjvue5SxUSQ" target="_blank" rel="noopener"><span lang="tr">YouTube'da izle</span><span lang="en">Watch on YouTube</span> ↗</a></figcaption></figure>
       <figure class="v"><button class="yt" data-id="o6m-yHiwAtM"><img src="img/work/yt-o6m-yHiwAtM.jpg" alt="Video kapağı: NATO'nun 77'nci kuruluş yıl dönümünde: İşte NATO gerçekleri" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>NATO'nun 77'nci kuruluş yıl dönümünde: İşte NATO gerçekleri</b><br><a href="https://youtu.be/o6m-yHiwAtM" target="_blank" rel="noopener"><span lang="tr">YouTube'da izle</span><span lang="en">Watch on YouTube</span> ↗</a></figcaption></figure>
       <figure class="v"><button class="yt" data-id="STjAGcJaoPY"><img src="img/work/yt-STjAGcJaoPY.jpg" alt="Video kapağı: Epstein dosyaları: Türkiye sayfalarında kimler var?" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Epstein dosyaları: Türkiye sayfalarında kimler var?</b><br><a href="https://youtu.be/STjAGcJaoPY" target="_blank" rel="noopener"><span lang="tr">YouTube'da izle</span><span lang="en">Watch on YouTube</span> ↗</a></figcaption></figure>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="vmix-overlay">
-    <div class="wh"><h3><span lang="tr">Canlı yayın grafikleri · vMix overlay tasarımı</span><span lang="en">Live broadcast graphics · vMix overlay design</span><span class="co"><span lang="tr">Evrensel YouTube canlı yayınları</span><span lang="en">Evrensel YouTube live streams</span></span></h3>
-      <p lang="tr">Stüdyo ve uzaktan bağlantılı programlar için tasarlayıp vMix'te kurduğum kamera key düzenleri, çerçeveler, isim bantları ve seçim veri ekranları.</p><p lang="en">Camera key layouts, frames, name straps and election data screens I designed and built in vMix for studio and remote programmes.</p></div>
+  <details class="wg acc" id="vmix-overlay">
+    <summary class="wh"><h3><span lang="tr">Canlı yayın grafikleri · vMix overlay tasarımı</span><span lang="en">Live broadcast graphics · vMix overlay design</span><span class="co"><span lang="tr">Evrensel YouTube canlı yayınları</span><span lang="en">Evrensel YouTube live streams</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Stüdyo ve uzaktan bağlantılı programlar için tasarlayıp vMix'te kurduğum kamera key düzenleri, çerçeveler, isim bantları ve seçim veri ekranları.</p><p lang="en">Camera key layouts, frames, name straps and election data screens I designed and built in vMix for studio and remote programmes.</p></div>
     <div class="wgrid g2">
       <figure class="w"><button data-full="img/work/vmix-tek-kamera.jpg"><img src="img/work/vmix-tek-kamera-k.jpg" alt="vMix tek kamera key: Seçim 2023 canlı yayını, solda il sonuçları, altta Türkiye geneli oy bandı" loading="lazy"></button><figcaption><b lang="tr">Tek kamera key</b><b lang="en">Single-camera key</b><br><span lang="tr">Seçim 2023 canlı yayını · anlık veri ekranlı</span><span lang="en">Election 2023 live stream · with live data panels</span> · <a href="https://www.youtube.com/watch?v=gkP8000rCQk" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
       <figure class="w"><button data-full="img/work/vmix-2li-kamera.jpg"><img src="img/work/vmix-2li-kamera-k.jpg" alt="vMix ikili kamera key: iki konuk yan yana, altın çerçeveli düzen" loading="lazy"></button><figcaption><b lang="tr">2'li kamera key</b><b lang="en">Two-camera key</b><br><span lang="tr">Yeni Hafta programı</span><span lang="en">Yeni Hafta programme</span> · <a href="https://www.youtube.com/watch?v=1yMgcpR6Avc" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
       <figure class="w"><button data-full="img/work/vmix-3lu-kamera.jpg"><img src="img/work/vmix-3lu-kamera-k.jpg" alt="vMix üçlü kamera key: üç konuk yan yana, isim bantlı kırmızı çerçeveli düzen" loading="lazy"></button><figcaption><b lang="tr">3'lü kamera key</b><b lang="en">Three-camera key</b><br><span lang="tr">Kulis programı · isim bantlı</span><span lang="en">Kulis programme · with name straps</span> · <a href="https://www.youtube.com/watch?v=PFUbhTFGrWE" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
       <figure class="w"><button data-full="img/work/vmix-dolgu-2li-kamera.jpg"><img src="img/work/vmix-dolgu-2li-kamera-k.jpg" alt="vMix dolgu görüntülü ikili kamera key: solda iki kamera, sağda büyük içerik ekranı" loading="lazy"></button><figcaption><b lang="tr">Dolgu görüntülü 2'li kamera key</b><b lang="en">Two-camera key with fill</b><br><span lang="tr">Yeni Hafta programı · ekran/grafik dolgulu</span><span lang="en">Yeni Hafta programme · with screen/graphic fill</span> · <a href="https://www.youtube.com/watch?v=1yMgcpR6Avc" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="youtube-kapak">
-    <div class="wh"><h3><span lang="tr">YouTube kapak tasarımları</span><span lang="en">YouTube thumbnail design</span><span class="co"><span lang="tr">Anatolian Soundworks YouTube kanalı</span><span lang="en">Anatolian Soundworks YouTube channel</span></span></h3>
-      <p lang="tr">Anatolian Soundworks YouTube kanalındaki müzik videoları için 1920×1080 kapak görselleri: atmosfer, tipografi ve renk.</p><p lang="en">1920×1080 thumbnails for music videos on the Anatolian Soundworks YouTube channel: atmosphere, typography and colour.</p></div>
+  <details class="wg acc" id="youtube-kapak">
+    <summary class="wh"><h3><span lang="tr">YouTube kapak tasarımları</span><span lang="en">YouTube thumbnail design</span><span class="co"><span lang="tr">Anatolian Soundworks YouTube kanalı</span><span lang="en">Anatolian Soundworks YouTube channel</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Anatolian Soundworks YouTube kanalındaki müzik videoları için 1920×1080 kapak görselleri: atmosfer, tipografi ve renk.</p><p lang="en">1920×1080 thumbnails for music videos on the Anatolian Soundworks YouTube channel: atmosphere, typography and colour.</p></div>
     <div class="wgrid">
       <figure class="w"><button data-full="img/work/asw-nofa.jpg"><img src="img/work/asw-nofa-k.jpg" alt="NOFA, Anatolian Soundworks YouTube kapağı" loading="lazy"></button><figcaption><b>NOFA</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/asw-cum-cizire-baxceye.jpg"><img src="img/work/asw-cum-cizire-baxceye-k.jpg" alt="Çum Cizîrê Baxçeye, Anatolian Soundworks YouTube kapağı" loading="lazy"></button><figcaption><b>Çum Cizîrê Baxçeye</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/asw-pirlere-niyaz-ederiz.jpg"><img src="img/work/asw-pirlere-niyaz-ederiz-k.jpg" alt="Pirlere Niyaz Ederiz, Anatolian Soundworks YouTube kapağı" loading="lazy"></button><figcaption><b>Pirlere Niyaz Ederiz</b></figcaption></figure>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="yayin-tasarimi">
-    <div class="wh"><h3><span lang="tr">Yayın tasarımı</span><span lang="en">Editorial design</span><span class="co">Evrensel Gazetesi</span></h3>
-      <p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p></div>
+  <details class="wg acc" id="yayin-tasarimi">
+    <summary class="wh"><h3><span lang="tr">Yayın tasarımı</span><span lang="en">Editorial design</span><span class="co">Evrensel Gazetesi</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p></div>
     <div class="wgrid pt">
       <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza-2025.jpg"><img src="img/work/evrensel-ek-altin-koza-2025-k.jpg" alt="Evrensel özel eki kapağı: 32. Uluslararası Adana Altın Koza Film Festivali, Adana'da film mevsimi; kamera üzerinde zeytin dalı tutan güvercin" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">32. Altın Koza Film Festivali · 18 Eylül 2025</span><span lang="en">32nd Golden Boll Film Festival · 18 Sep 2025</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-almanak-2023-kapak.jpg"><img src="img/work/evrensel-almanak-2023-kapak-k.jpg" alt="Evrensel Almanak 2023 kapağı: yırtık kâğıt kolajında yılın eylem ve deprem fotoğrafları" loading="lazy"></button><figcaption><b lang="tr">Almanak 2023 kapağı</b><b lang="en">Almanac 2023 cover</b><br><span lang="tr">Yıl sonu eki · 30 Aralık 2023</span><span lang="en">Year-end supplement · 30 Dec 2023</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza.jpg"><img src="img/work/evrensel-ek-altin-koza-k.jpg" alt="Evrensel özel eki kapağı: Sinema Adana'da, Umut ve dayanışma" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">31. Altın Koza Film Festivali · 16 Eylül 2024</span><span lang="en">31st Golden Boll Film Festival · 16 Sep 2024</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-almanak-abone.jpg"><img src="img/work/evrensel-almanak-abone-k.jpg" alt="Evrensel'e abone ol, almanak arka sayfa ilanı" loading="lazy"></button><figcaption><b lang="tr">Almanak arka sayfa</b><b lang="en">Almanac back page</b><br><span lang="tr">Dijital abonelik ilanı</span><span lang="en">Digital subscription ad</span></figcaption></figure>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="kurumsal-kimlik">
-    <div class="wh"><h3><span lang="tr">Kurumsal kimlik ve logo uygulamaları</span><span lang="en">Brand identity and logo applications</span><span class="co"><span lang="tr">3 marka</span><span lang="en">3 brands</span></span></h3>
-      <p lang="tr">Logoların kartvizit, tabela, billboard ve ambalaj gibi basılı ve mekân uygulamaları (mockup).</p><p lang="en">The logos applied to business cards, signage, billboards and packaging (mockups).</p></div>
+  <details class="wg acc" id="kurumsal-kimlik">
+    <summary class="wh"><h3><span lang="tr">Kurumsal kimlik ve logo uygulamaları</span><span lang="en">Brand identity and logo applications</span><span class="co"><span lang="tr">3 marka</span><span lang="en">3 brands</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Logoların kartvizit, tabela, billboard ve ambalaj gibi basılı ve mekân uygulamaları (mockup).</p><p lang="en">The logos applied to business cards, signage, billboards and packaging (mockups).</p></div>
 
     <div class="wcl" id="burmak"><h4>Burmak Hidrolik</h4><p lang="tr">Hidrolik ve pnömatik tedarikçisi</p><p lang="en">Hydraulics and pneumatics supplier</p></div>
     <div class="wgrid sq">
@@ -708,21 +740,25 @@ html{scroll-padding-top:84px}
       <figure class="w"><button data-full="img/work/vaillantmarket-canta.jpg"><img src="img/work/vaillantmarket-canta-k.jpg" alt="Vaillant Market logolu kraft karton çanta" loading="lazy"></button><figcaption><b lang="tr">Karton çanta</b><b lang="en">Paper bag</b></figcaption></figure>
     </div>
     <p class="credit"><span lang="tr">Mockup fotoğrafları:</span><span lang="en">Mockup photos:</span> <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="yapay-zeka">
-    <div class="wh"><h3><span lang="tr">Yapay zekâ ile görsel üretimi</span><span lang="en">AI image generation</span><span class="co">Midjourney</span></h3>
-      <p lang="tr">Ürün, doğa ve reklam fotoğrafı tarzında yapay zekâ ile üretilmiş görseller.</p><p lang="en">AI-generated images in product, landscape and advertising photography styles.</p></div>
+  <details class="wg acc" id="yapay-zeka">
+    <summary class="wh"><h3><span lang="tr">Yapay zekâ ile görsel üretimi</span><span lang="en">AI image generation</span><span class="co">Midjourney</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Ürün, doğa ve reklam fotoğrafı tarzında yapay zekâ ile üretilmiş görseller.</p><p lang="en">AI-generated images in product, landscape and advertising photography styles.</p></div>
     <div class="wgrid">
       <figure class="w"><button data-full="img/work/ai-aurora.jpg"><img src="img/work/ai-aurora-k.jpg" alt="Kuzey ışıkları altında buz üzerinde aydınlatılmış çadır" loading="lazy"></button><figcaption><b lang="tr">Kuzey ışıkları</b><b lang="en">Northern lights</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/ai-cilek.jpg"><img src="img/work/ai-cilek-k.jpg" alt="Suya düşen çilek, yakın çekim" loading="lazy"></button><figcaption><b lang="tr">Çilek</b><b lang="en">Strawberry</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/ai-sup.jpg"><img src="img/work/ai-sup-k.jpg" alt="Kumda turuncu SUP (Stand Up Paddle) tahtası ve küreği, üstten görünüm" loading="lazy" style="object-position:50% 40%"></button><figcaption><b>SUP</b><br><span>Stand Up Paddle</span></figcaption></figure>
     </div>
-  </div>
+    </div>
+  </details>
 
-  <div class="wg" id="web-tasarim">
-    <div class="wh"><h3><span lang="tr">Web sitesi tasarımı</span><span lang="en">Website design</span><span class="co"><span lang="tr">2 kurumsal site · 1 e-ticaret</span><span lang="en">2 corporate sites · 1 e-commerce</span></span></h3>
-      <p lang="tr">Kurumsal ve e-ticaret siteleri: masaüstü, tam sayfa ve telefon görünümleri.</p><p lang="en">Corporate and e-commerce sites: desktop, full-page and mobile views.</p></div>
+  <details class="wg acc" id="web-tasarim">
+    <summary class="wh"><h3><span lang="tr">Web sitesi tasarımı</span><span lang="en">Website design</span><span class="co"><span lang="tr">2 kurumsal site · 1 e-ticaret</span><span lang="en">2 corporate sites · 1 e-commerce</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Kurumsal ve e-ticaret siteleri: masaüstü, tam sayfa ve telefon görünümleri.</p><p lang="en">Corporate and e-commerce sites: desktop, full-page and mobile views.</p></div>
 
     <div class="wcl"><h4>Burmak Hidrolik</h4><p lang="tr">Ürün kataloğu, imalat ve marka sayfaları, mobil uyumlu arayüz</p><p lang="en">Product catalogue, manufacturing and brand pages, mobile-friendly interface</p></div>
     <div class="wgrid web">
@@ -747,7 +783,8 @@ html{scroll-padding-top:84px}
       <figure class="w"><button data-full="img/work/vaillantmarket-web-mobil.jpg"><img src="img/work/vaillantmarket-web-mobil-k.jpg" alt="vaillantmarket.com telefon görünümü" loading="lazy"></button><figcaption><b lang="tr">Telefon</b><b lang="en">Mobile</b></figcaption></figure>
     </div>
     <p class="credit"><a class="visit" href="https://www.vaillantmarket.com/" target="_blank" rel="noopener"><span lang="tr">Siteyi ziyaret et</span><span lang="en">Visit the site</span>: vaillantmarket.com ↗</a></p>
-  </div>
+    </div>
+  </details>
 </div></section>
 
 <dialog id="lb" aria-label="Görsel"><button id="lbx" aria-label="Kapat / Close">×</button><img alt=""><p></p></dialog>
@@ -914,8 +951,8 @@ if(!still){
   addEventListener("scroll",()=>{if(innerHeight+scrollY>=root.scrollHeight-4)document.querySelectorAll(".rv:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")})},{passive:true});
 }
 /* meters and timeline play when seen */
-const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");once.unobserve(e.target)}}),{threshold:.3});
-document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("in"):once.observe(el));
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("play");once.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("play"):once.observe(el));
 
 /* hero numbers count up */
 if(!still)document.querySelectorAll(".stats b").forEach(b=>{
@@ -923,16 +960,16 @@ if(!still)document.querySelectorAll(".stats b").forEach(b=>{
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
     const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:1650)});
 
-/* marquee: drifts on its own, speeds up with scrolling, only runs while visible */
-const mq=document.querySelector(".mq");
-if(mq){
-  mq.querySelectorAll(".mt").forEach(t=>{const html=t.innerHTML;t.innerHTML=html+html+html+html});
-  let x=0,vel=0,lastY=scrollY,run=false,raf=0;
-  addEventListener("scroll",()=>{vel+=Math.abs(scrollY-lastY)*.12;lastY=scrollY},{passive:true});
-  const loop=()=>{const t=mq.querySelector(en()?'.mt[lang=en]':'.mt[lang=tr]');const half=t.scrollWidth/2;
-    vel*=.92;x-=(still?0:.6)+Math.min(vel,30);if(half&&-x>=half)x+=half;t.style.transform=`translate3d(${x}px,0,0)`;if(run)raf=requestAnimationFrame(loop)};
-  new IntersectionObserver(([e])=>{run=e.isIntersecting&&!still;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(loop)}).observe(mq);
-}
+
+/* works accordion: count + thumbnails on each row, and any #link into a closed row opens it first */
+document.querySelectorAll("details.acc").forEach(d=>{const b=d.querySelector(".acc-b"),n=b.querySelectorAll("figure.w,figure.v").length;
+  d.querySelector(".acc-n").innerHTML=`<span lang="tr">${n} iş</span><span lang="en">${n} ${n==1?"piece":"pieces"}</span>`;
+  const th=d.querySelector(".acc-th");[...b.querySelectorAll("figure img")].slice(0,3).forEach((im,i)=>{const t=document.createElement("img");t.src=im.getAttribute("src");t.alt="";t.loading="lazy";t.style.setProperty("--r",[-7,4,-2][i]+"deg");th.append(t)})});
+const openTo=(id,ev)=>{const el=id&&document.getElementById(id);if(!el)return;const d=el.closest("details.acc");if(!d||d.open)return;
+  d.open=true;if(el!==d){if(ev)ev.preventDefault();setTimeout(()=>{el.scrollIntoView({behavior:still?"auto":"smooth"});history.replaceState(null,"",location.search+"#"+id)},620)}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(decodeURIComponent(a.getAttribute("href").slice(1)),e)},true);
+addEventListener("hashchange",()=>openTo(location.hash.slice(1)));
+if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
 
 /* slate intro: the timecode runs while the bar fills (the exit itself is pure CSS) */
 const intro=document.getElementById("intro");
@@ -984,22 +1021,6 @@ if(fine&&!still){
     b.addEventListener("pointerleave",()=>{b.style.transform=""});
   });
 
-  /* cursor companion */
-  const c=document.createElement("div");c.className="cur";c.setAttribute("aria-hidden","true");c.innerHTML="<span></span>";document.body.appendChild(c);
-  const lab=c.firstChild;let mx=-100,my=-100,cx=-100,cy=-100;
-  addEventListener("pointermove",e=>{if(e.pointerType!="mouse")return;mx=e.clientX;my=e.clientY;c.classList.add("on")},{passive:true});
-  document.addEventListener("pointerleave",()=>c.classList.remove("on"));
-  addEventListener("pointerdown",()=>c.classList.add("down"));addEventListener("pointerup",()=>c.classList.remove("down"));
-  const label=t=>{
-    if(t.closest("dialog"))return null;
-    if(t.closest(".v button,.reel,video"))return en()?"Play":"İzle";
-    if(t.closest(".w button"))return en()?"View":"Büyüt";
-    if(t.closest(".sv"))return en()?"Examples":"Örnekler";
-    if(t.closest("a,button"))return "";
-    return null};
-  document.addEventListener("pointerover",e=>{const l=label(e.target);c.classList.toggle("big",!!l);c.classList.toggle("link",l==="");if(l)lab.textContent=l});
-  const lb=document.getElementById("lb");
-  const follow=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;c.style.translate=`${cx.toFixed(1)}px ${cy.toFixed(1)}px`;c.style.visibility=lb&&lb.open?"hidden":"";requestAnimationFrame(follow)};follow();
 }
 }
 </script>
