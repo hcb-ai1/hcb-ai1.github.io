@@ -26,8 +26,8 @@
 </script>
 <script>/* pick the language before first paint so English visitors never see a Turkish flash (full logic at the end of the page) */
 document.documentElement.classList.add("js");
-/* the slate intro plays once per visit */
-try{if(sessionStorage.getItem("hcb-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("seen");else sessionStorage.setItem("hcb-intro","1")}catch(e){document.documentElement.classList.add("seen")}
+/* the intro plays on every load; visitors who ask for less motion skip it */
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("seen");
 try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("hcb-l"),L=q=="en"||q=="tr"?q:s=="en"||s=="tr"?s:null;
 if(!L){var ls=navigator.languages||[navigator.language||""],tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}L=[].some.call(ls,function(x){return/^tr\b/i.test(x)})||tz=="Europe/Istanbul"?"tr":"en"}
 if(L=="en"){document.documentElement.dataset.l="en";document.documentElement.lang="en"}}catch(e){}</script>
@@ -449,20 +449,23 @@ html{scroll-padding-top:84px}
 
 /* slate intro: CSS alone plays it and takes it away, so it can never get stuck */
 #intro{display:none}
-.js:not(.seen){--intro:1.75s}
-.js:not(.seen) #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#0c0c0c;animation:introOut .85s 1.65s cubic-bezier(.76,0,.24,1) forwards}
+.js:not(.seen){--intro:1.95s}
+.js:not(.seen) #intro{display:block;position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;animation:introOut .9s 1.85s cubic-bezier(.76,0,.24,1) forwards}
 @keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
-.in-c{display:grid;justify-items:center;gap:18px;width:min(560px,84vw)}
-.in-mon{width:100%;background:#000;border:1px solid #2e2e2e;border-radius:12px;padding:8px;animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}
-.in-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);padding:0 4px 7px}
-.in-top .rec{color:#fff;font-size:12px}
-.in-scr{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:#111}
-.in-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:cut .01s calc(.25s + var(--i)*.12s) forwards}
+.in-scr{position:absolute;inset:0}
+.in-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);animation:cut .01s calc(.12s + var(--i)*.13s) forwards,drift 2.2s calc(.12s + var(--i)*.13s) linear forwards}
+.in-scr::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55))}
 @keyframes cut{to{opacity:1}}
-.in-name{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,12,12,.55);font:800 clamp(56px,11vw,110px)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y);opacity:0;animation:cut .01s 1.35s forwards}
-.in-tc{color:var(--mute);font-size:13px}
-.in-bar{width:100%;height:2px;background:#2a2a2a;overflow:hidden}
-.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1.45s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes drift{to{transform:scale(1)}}
+.in-safe{position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.3);pointer-events:none}
+.in-ui{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.5vw,30px) clamp(18px,3vw,40px);color:#fff;font-size:15px;text-shadow:0 1px 4px #000}
+.in-ui .rec{font-size:14px}
+.in-tc{font-size:clamp(14px,1.4vw,18px)}
+.in-name{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;background:rgba(0,0,0,.62);opacity:0;animation:cut .01s 1.35s forwards}
+.in-name b{font:800 clamp(80px,16vw,220px)/.9 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y)}
+.in-name span{font:600 clamp(14px,1.6vw,20px)/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
+.in-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1.75s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media(max-width:700px){.links a{flex:none}nav{border-radius:20px}nav .wrap{padding:6px 8px 0 16px}html{scroll-padding-top:124px}}
@@ -470,7 +473,7 @@ html{scroll-padding-top:84px}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in-c"><div class="in-mon"><div class="in-top"><span class="rec"><i></i>REC</span><span class="tc in-tc">00:00:00:00</span></div><div class="in-scr"><img src="img/intro/1.jpg" alt="" style="--i:0"><img src="img/intro/2.jpg" alt="" style="--i:1"><img src="img/intro/3.jpg" alt="" style="--i:2"><img src="img/intro/4.jpg" alt="" style="--i:3"><img src="img/intro/5.jpg" alt="" style="--i:4"><img src="img/intro/6.jpg" alt="" style="--i:5"><img src="img/intro/7.jpg" alt="" style="--i:6"><img src="img/intro/8.jpg" alt="" style="--i:7"><img src="img/intro/9.jpg" alt="" style="--i:8"><span class="in-name">HCB</span></div></div><span class="in-bar"><i></i></span></div></div>
+<div id="intro" aria-hidden="true"><div class="in-scr"><img src="img/intro/1.jpg" alt="" style="--i:0"><img src="img/intro/2.jpg" alt="" style="--i:1"><img src="img/intro/3.jpg" alt="" style="--i:2"><img src="img/intro/4.jpg" alt="" style="--i:3"><img src="img/intro/5.jpg" alt="" style="--i:4"><img src="img/intro/6.jpg" alt="" style="--i:5"><img src="img/intro/7.jpg" alt="" style="--i:6"><img src="img/intro/8.jpg" alt="" style="--i:7"><img src="img/intro/9.jpg" alt="" style="--i:8"></div><div class="in-safe"></div><div class="in-ui"><span class="rec"><i></i>REC</span><span class="tc in-tc">00:00:00:00</span></div><div class="in-name"><b>HCB</b><span>Hasan Can Bilici</span></div><span class="in-bar"><i></i></span></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
@@ -675,10 +678,10 @@ html{scroll-padding-top:84px}
   <h2><span lang="tr">Seçili <em>işler</em></span><span lang="en">Selected <em>work</em></span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
 
   <div class="wg" id="showreel">
-    <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:36 · Evrensel Gazetesi</span><span lang="en">1:36 · Evrensel newspaper</span></span></h3>
+    <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:52 · Evrensel Gazetesi</span><span lang="en">1:52 · Evrensel newspaper</span></span></h3>
       <p lang="tr">Kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki.</p><p lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited.</p></div>
     <div class="reel">
-    <button class="rp" type="button"><span class="pb" aria-hidden="true"></span><span class="rpt"><b lang="tr">Showreel'i izle</b><b lang="en">Watch the showreel</b><span class="tc">01:36</span></span></button>
+    <button class="rp" type="button"><span class="pb" aria-hidden="true"></span><span class="rpt"><b lang="tr">Showreel'i izle</b><b lang="en">Watch the showreel</b><span class="tc">01:52</span></span></button>
     <video preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
       <source src="video/showreel.mp4" type="video/mp4">
     </video>
@@ -996,7 +999,7 @@ document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("play")
 if(!still)document.querySelectorAll(".stats b").forEach(b=>{
   setTimeout(()=>{const txt=b.textContent,m=txt.match(/[\d.]+/);if(!m)return;const target=+m[0].replace(/\./g,""),pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:2200)});
+    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:2350)});
 
 
 /* works accordion: count + thumbnails on each row, and any #link into a closed row opens it first */
@@ -1013,8 +1016,8 @@ if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
 const intro=document.getElementById("intro");
 if(intro&&!root.classList.contains("seen")){const t=intro.querySelector(".in-tc"),t0=performance.now();
   const p=n=>String(n).padStart(2,"0");
-  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),40);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1650)requestAnimationFrame(run)};requestAnimationFrame(run);
-  setTimeout(()=>intro.remove(),2900)}
+  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),46);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1850)requestAnimationFrame(run)};requestAnimationFrame(run);
+  setTimeout(()=>intro.remove(),3000)}
 
 /* statement lights up word by word with the scroll */
 const scrubs=[...document.querySelectorAll(".scrub")];
@@ -1029,7 +1032,7 @@ if(!still){scrubs.forEach(el=>{wrapWords(el);el.querySelectorAll(".wi").forEach(
 {const reel=document.querySelector(".reel"),v=reel&&reel.querySelector("video"),b=reel&&reel.querySelector(".rp");
  if(v){b.addEventListener("click",()=>{v.play().catch(()=>{})});
    v.addEventListener("play",()=>{reel.classList.add("playing");v.controls=true});
-   const lbl=()=>b.setAttribute("aria-label",en()?"Play the showreel, 1 minute 36 seconds":"Showreel'i oynat, 1 dakika 36 saniye");lbl();
+   const lbl=()=>b.setAttribute("aria-label",en()?"Play the showreel, 1 minute 52 seconds":"Showreel'i oynat, 1 dakika 52 saniye");lbl();
    document.getElementById("l-tr").addEventListener("click",lbl);document.getElementById("l-en").addEventListener("click",lbl)}}
 
 if(fine&&!still){
