@@ -449,31 +449,50 @@ html{scroll-padding-top:84px}
 
 /* slate intro: CSS alone plays it and takes it away, so it can never get stuck */
 #intro{display:none}
-.js:not(.seen){--intro:1.95s}
-.js:not(.seen) #intro{display:block;position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;animation:introOut .9s 1.85s cubic-bezier(.76,0,.24,1) forwards}
+.js:not(.seen){--intro:2.05s}
+.js:not(.seen) #intro{display:block;position:fixed;inset:0;z-index:100;background:#141416;overflow:hidden;animation:introOut .9s 1.95s cubic-bezier(.76,0,.24,1) forwards}
 @keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
-.in-scr{position:absolute;inset:0}
-.in-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);animation:cut .01s calc(.12s + var(--i)*.13s) forwards,drift 2.2s calc(.12s + var(--i)*.13s) linear forwards}
-.in-scr::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55))}
 @keyframes cut{to{opacity:1}}
-@keyframes drift{to{transform:scale(1)}}
-.in-safe{position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.3);pointer-events:none}
-.in-ui{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.5vw,30px) clamp(18px,3vw,40px);color:#fff;font-size:15px;text-shadow:0 1px 4px #000}
-.in-ui .rec{font-size:14px}
-.in-tc{font-size:clamp(14px,1.4vw,18px)}
-.in-name{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;background:rgba(0,0,0,.62);opacity:0;animation:cut .01s 1.35s forwards}
-.in-name b{font:800 clamp(80px,16vw,220px)/.9 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y)}
-.in-name span{font:600 clamp(14px,1.6vw,20px)/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
-.in-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
-.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1.75s cubic-bezier(.5,0,.3,1) forwards}
-@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nle{--ph:1.2s;--pd:.15s;height:100%;display:grid;grid-template-columns:minmax(180px,18%) 1fr;grid-template-rows:34px minmax(0,1fr) minmax(150px,32%);gap:3px;padding:3px;font:500 12px/1.2 Inter,system-ui,sans-serif;color:#9a9aa2;animation:nleIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes nleIn{from{opacity:0;transform:scale(1.03)}}
+.nle>*{background:#1e1e21;border-radius:4px;min-width:0;min-height:0}
+.nle-top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 12px}
+.nle-dots{display:flex;gap:6px}.nle-dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3f}.nle-dots i:first-child{background:#e5484d}
+.nle-proj{color:#d6d6da}
+.nle-tabs{margin-left:auto;display:flex;gap:4px}.nle-tabs span{padding:5px 10px;border-radius:4px}.nle-tabs .on{background:#2c2c31;color:var(--y)}
+.nle-pool{padding:10px;overflow:hidden}.nle-pool p{margin:0 0 8px;color:#d6d6da}
+.nle-pool div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nle-pool i{aspect-ratio:16/9;background:#000 center/cover;border-radius:3px;outline:1px solid #2c2c31}
+.nle-view{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:8px 12px;gap:8px}
+.nle-vh{display:flex;justify-content:space-between;color:#d6d6da}.nle-vh .tc{color:var(--y);font-size:14px}
+.nle-scr{position:relative;aspect-ratio:16/9;max-width:100%;max-height:100%;height:100%;justify-self:center;background:#000;overflow:hidden}
+.nle-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:cut .01s calc(var(--pd) + var(--i)*var(--ph)/9) forwards}
+.in-name{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:rgba(0,0,0,.6);opacity:0;animation:cut .01s 1.45s forwards}
+.in-name b{font:800 clamp(64px,11vw,170px)/.9 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y)}
+.in-name span{font:600 clamp(12px,1.3vw,18px)/1 Inter,system-ui,sans-serif;color:#fff}
+.nle-tr{display:flex;justify-content:center;gap:14px}.nle-tr i{width:14px;height:12px;background:#4a4a50;clip-path:polygon(0 0,100% 50%,0 100%)}.nle-tr .pl{background:#d6d6da}
+.nle-tl{grid-column:1/-1;position:relative;display:grid;grid-template-rows:22px repeat(4,1fr);gap:3px;padding:4px 8px 8px;--hw:44px}
+.nle-ru{display:grid;grid-template-columns:var(--hw) 1fr;gap:6px}.nle-ru div{display:flex;justify-content:space-between;border-bottom:1px solid #333;font-size:10px;color:#6a6a72}
+.nle-tk{display:grid;grid-template-columns:var(--hw) 1fr;gap:6px}
+.nle-tk>span{display:grid;place-items:center;background:#26262a;border-radius:3px;color:#d6d6da}
+.nle-tk>div{position:relative;background:#18181b;border-radius:3px}
+.t2 i{position:absolute;top:2px;bottom:2px;left:calc(var(--s)*100%);width:calc(var(--w)*100%);background:#7b5cd6;border-radius:3px;font-style:normal;color:#fff;padding:0 6px;display:flex;align-items:center;font-weight:700}
+.t2 i:last-child{background:var(--y);color:#111}
+.v1 div{display:flex;gap:2px}
+.v1 i{flex:1;background:#2f5d8a center/cover;border-radius:3px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.v1 i b{position:absolute;left:0;right:0;bottom:0;padding:2px 5px;background:rgba(20,40,70,.85);color:#fff;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a i{position:absolute;inset:2px 0;border-radius:3px;background:#1f5f43 repeating-linear-gradient(90deg,transparent 0 2px,rgba(80,220,150,.55) 2px 3px);-webkit-mask:repeating-linear-gradient(90deg,#000 0 3px,rgba(0,0,0,.6) 3px 5px,#000 5px 9px)}
+.nle-ph{position:absolute;top:4px;bottom:8px;left:calc(8px + var(--hw) + 6px);width:2px;background:#e5484d;box-shadow:0 0 8px #e5484d;animation:ph var(--ph) var(--pd) linear forwards}
+.nle-ph::before{content:"";position:absolute;top:0;left:-6px;width:14px;height:12px;background:#e5484d;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+@keyframes ph{to{left:calc(100% - 10px)}}
+@media(max-width:700px){.nle{grid-template-columns:1fr;grid-template-rows:34px auto minmax(130px,1fr)}.nle-pool,.nle-tabs,.nle-proj{display:none}.nle-tl{--hw:30px}.v1 i b{display:none}}
 
 @media(max-width:700px){.links a{flex:none}nav{border-radius:20px}nav .wrap{padding:6px 8px 0 16px}html{scroll-padding-top:124px}}
 @media(prefers-reduced-motion:reduce){.scrub .wi{transform:none}.dot{animation:none}#intro{display:none!important}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in-scr"><img src="img/intro/1.jpg" alt="" style="--i:0"><img src="img/intro/2.jpg" alt="" style="--i:1"><img src="img/intro/3.jpg" alt="" style="--i:2"><img src="img/intro/4.jpg" alt="" style="--i:3"><img src="img/intro/5.jpg" alt="" style="--i:4"><img src="img/intro/6.jpg" alt="" style="--i:5"><img src="img/intro/7.jpg" alt="" style="--i:6"><img src="img/intro/8.jpg" alt="" style="--i:7"><img src="img/intro/9.jpg" alt="" style="--i:8"></div><div class="in-safe"></div><div class="in-ui"><span class="rec"><i></i>REC</span><span class="tc in-tc">00:00:00:00</span></div><div class="in-name"><b>HCB</b><span>Hasan Can Bilici</span></div><span class="in-bar"><i></i></span></div>
+<div id="intro" aria-hidden="true"><div class="nle"><div class="nle-top"><span class="nle-dots"><i></i><i></i><i></i></span><span class="nle-proj">HCB_Showreel_v7 · Timeline 1</span><span class="nle-tabs"><span>Medya</span><span class="on">Kurgu</span><span>Renk</span><span>Ses</span><span>Çıktı</span></span></div><div class="nle-pool"><p>Media Pool</p><div><i style="background-image:url(img/intro/1.jpg)"></i><i style="background-image:url(img/intro/2.jpg)"></i><i style="background-image:url(img/intro/3.jpg)"></i><i style="background-image:url(img/intro/4.jpg)"></i><i style="background-image:url(img/intro/5.jpg)"></i><i style="background-image:url(img/intro/6.jpg)"></i><i style="background-image:url(img/intro/7.jpg)"></i><i style="background-image:url(img/intro/8.jpg)"></i><i style="background-image:url(img/intro/9.jpg)"></i></div></div><div class="nle-view"><div class="nle-vh"><span>Timeline 1</span><span class="tc in-tc">01:00:00:00</span></div><div class="nle-scr"><img src="img/intro/1.jpg" alt="" style="--i:0"><img src="img/intro/2.jpg" alt="" style="--i:1"><img src="img/intro/3.jpg" alt="" style="--i:2"><img src="img/intro/4.jpg" alt="" style="--i:3"><img src="img/intro/5.jpg" alt="" style="--i:4"><img src="img/intro/6.jpg" alt="" style="--i:5"><img src="img/intro/7.jpg" alt="" style="--i:6"><img src="img/intro/8.jpg" alt="" style="--i:7"><img src="img/intro/9.jpg" alt="" style="--i:8"><span class="in-name"><b>HCB</b><span>Hasan Can Bilici · Video Editör</span></span></div><div class="nle-tr"><i></i><i></i><i class="pl"></i><i></i><i></i></div></div><div class="nle-tl"><div class="nle-ru"><span></span><div><span>01:00:00:00</span><span>01:00:16:00</span><span>01:00:32:00</span><span>01:00:48:00</span><span>01:01:04:00</span><span>01:01:20:00</span><span>01:01:36:00</span></div></div><div class="nle-tk"><span>V2</span><div class="t2"><i style="--s:0;--w:.2"></i><i style="--s:.42;--w:.16"></i><i style="--s:.82;--w:.18">HCB</i></div></div><div class="nle-tk v1"><span>V1</span><div><i style="--i:0;background-image:url(img/intro/1.jpg)"><b>Evrensel</b></i><i style="--i:1;background-image:url(img/intro/2.jpg)"><b>NATO</b></i><i style="--i:2;background-image:url(img/intro/3.jpg)"><b>Koç Dosyası</b></i><i style="--i:3;background-image:url(img/intro/4.jpg)"><b>Evrensel</b></i><i style="--i:4;background-image:url(img/intro/5.jpg)"><b>Fırtına Kuşu</b></i><i style="--i:5;background-image:url(img/intro/6.jpg)"><b>Haydarpaşa</b></i><i style="--i:6;background-image:url(img/intro/7.jpg)"><b>Hatay</b></i><i style="--i:7;background-image:url(img/intro/8.jpg)"><b>Epstein</b></i><i style="--i:8;background-image:url(img/intro/9.jpg)"><b>Hrant Dink</b></i></div></div><div class="nle-tk a"><span>A1</span><div><i></i></div></div><div class="nle-tk a"><span>A2</span><div><i></i></div></div><span class="nle-ph"></span></div></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
@@ -734,6 +753,28 @@ html{scroll-padding-top:84px}
       <figure class="w"><button data-full="img/work/evrensel-almanak-2023-kapak.jpg"><img src="img/work/evrensel-almanak-2023-kapak-k.jpg" alt="Evrensel Almanak 2023 kapağı: yırtık kâğıt kolajında yılın eylem ve deprem fotoğrafları" loading="lazy"></button><figcaption><b lang="tr">Almanak 2023 kapağı</b><b lang="en">Almanac 2023 cover</b><br><span lang="tr">Yıl sonu eki · 30 Aralık 2023</span><span lang="en">Year-end supplement · 30 Dec 2023</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza.jpg"><img src="img/work/evrensel-ek-altin-koza-k.jpg" alt="Evrensel özel eki kapağı: Sinema Adana'da, Umut ve dayanışma" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">31. Altın Koza Film Festivali · 16 Eylül 2024</span><span lang="en">31st Golden Boll Film Festival · 16 Sep 2024</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-almanak-abone.jpg"><img src="img/work/evrensel-almanak-abone-k.jpg" alt="Evrensel'e abone ol, almanak arka sayfa ilanı" loading="lazy"></button><figcaption><b lang="tr">Almanak arka sayfa</b><b lang="en">Almanac back page</b><br><span lang="tr">Dijital abonelik ilanı</span><span lang="en">Digital subscription ad</span></figcaption></figure>
+    </div>
+    </div>
+  </details>
+
+  <details class="wg acc" id="katalog">
+    <summary class="wh"><h3><span lang="tr">Katalog ve broşür tasarımı</span><span lang="en">Catalogue and brochure design</span><span class="co">Burmak Hidrolik · Net Isı Mühendislik</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b">
+    <div class="acc-d"><p lang="tr">Basılı ve dijital kullanım için çok sayfalı ürün kataloğu ile firma tanıtım broşürü: kapak, içindekiler, ürün sayfaları ve teknik tablolar.</p><p lang="en">A multi-page product catalogue and a company brochure for print and digital use: cover, contents, product pages and technical tables.</p></div>
+
+    <div class="wcl"><h4>Burmak Hidrolik</h4><p lang="tr">Döner başlık ürün kataloğu · 17 sayfa</p><p lang="en">Rotary union product catalogue · 17 pages</p></div>
+    <div class="wgrid pt">
+      <figure class="w"><button data-full="img/work/burmak-katalog-kapak.jpg"><img src="img/work/burmak-katalog-kapak-k.jpg" alt="Burmak Hidrolik Döner Başlıklar ürün kataloğu kapağı" loading="lazy"></button><figcaption><b lang="tr">Kapak</b><b lang="en">Cover</b></figcaption></figure>
+      <figure class="w"><button data-full="img/work/burmak-katalog-icindekiler.jpg"><img src="img/work/burmak-katalog-icindekiler-k.jpg" alt="Burmak Hidrolik kataloğu firma tanıtımı ve içindekiler sayfası" loading="lazy"></button><figcaption><b lang="tr">İçindekiler</b><b lang="en">Contents</b></figcaption></figure>
+      <figure class="w"><button data-full="img/work/burmak-katalog-su-yag.jpg"><img src="img/work/burmak-katalog-su-yag-k.jpg" alt="Burmak Hidrolik kataloğu Su ve Yağ Döner Başlıklar bölüm sayfası ve model tablosu" loading="lazy"></button><figcaption><b lang="tr">Bölüm açılışı</b><b lang="en">Section opener</b></figcaption></figure>
+      <figure class="w"><button data-full="img/work/burmak-katalog-cnc.jpg"><img src="img/work/burmak-katalog-cnc-k.jpg" alt="Burmak Hidrolik kataloğu CNC Yüksek Devir Döner Başlıklar sayfası" loading="lazy"></button><figcaption><b lang="tr">Ürün sayfası</b><b lang="en">Product page</b></figcaption></figure>
+    </div>
+
+    <div class="wcl"><h4>Net Isı Mühendislik</h4><p lang="tr">Firma tanıtım broşürü · 12 sayfa</p><p lang="en">Company brochure · 12 pages</p></div>
+    <div class="wgrid pt">
+      <figure class="w"><button data-full="img/work/netisi-brosur-kapak.jpg"><img src="img/work/netisi-brosur-kapak-k.jpg" alt="Net Isı Mühendislik tanıtım broşürü kapağı" loading="lazy"></button><figcaption><b lang="tr">Kapak</b><b lang="en">Cover</b></figcaption></figure>
+      <figure class="w"><button data-full="img/work/netisi-brosur-hizmetler.jpg"><img src="img/work/netisi-brosur-hizmetler-k.jpg" alt="Net Isı Mühendislik broşürü hizmetler sayfası" loading="lazy"></button><figcaption><b lang="tr">Hizmetler</b><b lang="en">Services</b></figcaption></figure>
+      <figure class="w"><button data-full="img/work/netisi-brosur-referanslar.jpg"><img src="img/work/netisi-brosur-referanslar-k.jpg" alt="Net Isı Mühendislik broşürü fotoğraflı referanslar sayfası" loading="lazy"></button><figcaption><b lang="tr">Referanslar</b><b lang="en">References</b></figcaption></figure>
     </div>
     </div>
   </details>
@@ -999,7 +1040,7 @@ document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("play")
 if(!still)document.querySelectorAll(".stats b").forEach(b=>{
   setTimeout(()=>{const txt=b.textContent,m=txt.match(/[\d.]+/);if(!m)return;const target=+m[0].replace(/\./g,""),pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:2350)});
+    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:2450)});
 
 
 /* works accordion: count + thumbnails on each row, and any #link into a closed row opens it first */
@@ -1016,8 +1057,8 @@ if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
 const intro=document.getElementById("intro");
 if(intro&&!root.classList.contains("seen")){const t=intro.querySelector(".in-tc"),t0=performance.now();
   const p=n=>String(n).padStart(2,"0");
-  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),46);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1850)requestAnimationFrame(run)};requestAnimationFrame(run);
-  setTimeout(()=>intro.remove(),3000)}
+  const run=now=>{const k=Math.min(Math.max((now-t0-150)/1200,0),1),f=Math.round(k*2788);t.textContent=`01:${p(Math.floor(f/1500))}:${p(Math.floor(f/25)%60)}:${p(f%25)}`;if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run);
+  setTimeout(()=>intro.remove(),3100)}
 
 /* statement lights up word by word with the scroll */
 const scrubs=[...document.querySelectorAll(".scrub")];
