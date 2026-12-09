@@ -675,10 +675,10 @@ html{scroll-padding-top:84px}
   <h2><span lang="tr">Seçili <em>işler</em></span><span lang="en">Selected <em>work</em></span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
 
   <div class="wg" id="showreel">
-    <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:52 · Evrensel Gazetesi</span><span lang="en">1:52 · Evrensel newspaper</span></span></h3>
+    <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:36 · Evrensel Gazetesi</span><span lang="en">1:36 · Evrensel newspaper</span></span></h3>
       <p lang="tr">Kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki.</p><p lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited.</p></div>
     <div class="reel">
-    <button class="rp" type="button"><span class="pb" aria-hidden="true"></span><span class="rpt"><b lang="tr">Showreel'i izle</b><b lang="en">Watch the showreel</b><span class="tc">01:52</span></span></button>
+    <button class="rp" type="button"><span class="pb" aria-hidden="true"></span><span class="rpt"><b lang="tr">Showreel'i izle</b><b lang="en">Watch the showreel</b><span class="tc">01:36</span></span></button>
     <video preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
       <source src="video/showreel.mp4" type="video/mp4">
     </video>
@@ -1029,7 +1029,7 @@ if(!still){scrubs.forEach(el=>{wrapWords(el);el.querySelectorAll(".wi").forEach(
 {const reel=document.querySelector(".reel"),v=reel&&reel.querySelector("video"),b=reel&&reel.querySelector(".rp");
  if(v){b.addEventListener("click",()=>{v.play().catch(()=>{})});
    v.addEventListener("play",()=>{reel.classList.add("playing");v.controls=true});
-   const lbl=()=>b.setAttribute("aria-label",en()?"Play the showreel, 1 minute 52 seconds":"Showreel'i oynat, 1 dakika 52 saniye");lbl();
+   const lbl=()=>b.setAttribute("aria-label",en()?"Play the showreel, 1 minute 36 seconds":"Showreel'i oynat, 1 dakika 36 saniye");lbl();
    document.getElementById("l-tr").addEventListener("click",lbl);document.getElementById("l-en").addEventListener("click",lbl)}}
 
 if(fine&&!still){
