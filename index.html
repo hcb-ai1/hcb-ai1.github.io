@@ -381,7 +381,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 @media(prefers-reduced-motion:reduce){.acc::details-content{transition:none}}
 
 /* copy buttons: black label, check-mark burst */
-.ci button span{display:inline;color:#111;font-size:inherit}
+.ci button{width:44px;height:44px;min-height:0;padding:0;justify-content:center;flex:none;transition:transform .15s,background .2s}.ci button:hover{transform:translateY(-2px)}.ci button:active{transform:scale(.92)}.ci button svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ci button .cp rect:last-child{fill:var(--y)}.ci button .ok{display:none;stroke-width:2.6}.ci button.done .cp{display:none}.ci button.done .ok{display:block}.ci button.err{background:var(--rec)}
 .burst{position:fixed;z-index:120;width:0;height:0;pointer-events:none}
 .burst svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:var(--y);padding:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:pop .8s cubic-bezier(.2,.9,.2,1.2) forwards}
 .burst path{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:tick .35s .12s ease-out forwards}
@@ -908,8 +908,8 @@ html{scroll-padding-top:84px}
     <p lang="en">For video editing, broadcast graphics, graphic design or brand identity work, reach me by email or on LinkedIn.</p>
   </div>
   <div class="clist">
-    <div class="ci"><div><span lang="tr">E-posta</span><span lang="en">Email</span><a href="mailto:hasancanbilicii@gmail.com">hasancanbilicii@gmail.com</a></div><button data-copy="hasancanbilicii@gmail.com"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></div>
-    <div class="ci"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">linkedin.com/in/hasancanbilici</a></div><button data-copy="https://www.linkedin.com/in/hasancanbilici"><span lang="tr">Kopyala</span><span lang="en">Copy</span></button></div>
+    <div class="ci"><div><span lang="tr">E-posta</span><span lang="en">Email</span><a href="mailto:hasancanbilicii@gmail.com">hasancanbilicii@gmail.com</a></div><button data-copy="hasancanbilicii@gmail.com" data-tr="E-postayı kopyala" data-en="Copy email" aria-label="E-postayı kopyala" title="E-postayı kopyala"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="12.5" height="12.5" rx="3"/><rect x="3" y="8.5" width="12.5" height="12.5" rx="3"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
+    <div class="ci"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">linkedin.com/in/hasancanbilici</a></div><button data-copy="https://www.linkedin.com/in/hasancanbilici" data-tr="LinkedIn adresini kopyala" data-en="Copy LinkedIn link" aria-label="LinkedIn adresini kopyala" title="LinkedIn adresini kopyala"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="12.5" height="12.5" rx="3"/><rect x="3" y="8.5" width="12.5" height="12.5" rx="3"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
   </div>
 </div></section>
 
@@ -983,11 +983,12 @@ document.getElementById("play-reel").addEventListener("click",e=>{e.preventDefau
 const burst=(x,y)=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'+Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg"></i>`).join("");
   document.body.appendChild(b);setTimeout(()=>b.remove(),900)};
-document.querySelectorAll(".ci button[data-copy]").forEach(cb=>cb.addEventListener("click",async e=>{const old=cb.innerHTML;
-  try{await navigator.clipboard.writeText(cb.dataset.copy);cb.textContent=root.dataset.l=="en"?"Copied":"Kopyalandı";
+document.querySelectorAll(".ci button[data-copy]").forEach(cb=>cb.addEventListener("click",async e=>{const en=root.dataset.l=="en";
+  try{await navigator.clipboard.writeText(cb.dataset.copy);cb.classList.add("done");cb.setAttribute("aria-label",en?"Copied":"Kopyalandı");
     const r=cb.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}
-  catch(err){cb.textContent=root.dataset.l=="en"?"Select it":"Elle seçin"}
-  setTimeout(()=>cb.innerHTML=old,1800)}));
+  catch(err){cb.classList.add("err");const a=cb.parentElement.querySelector("a");if(a){const g=getSelection();g.removeAllRanges();const rg=document.createRange();rg.selectNodeContents(a);g.addRange(rg)}}
+  setTimeout(()=>{cb.classList.remove("done","err");cb.setAttribute("aria-label",cb.dataset[en?"en":"tr"])},1600)}));
+const ciLang=()=>document.querySelectorAll(".ci button[data-copy]").forEach(b=>{const t=b.dataset[root.dataset.l=="en"?"en":"tr"];b.title=t;b.setAttribute("aria-label",t)});ciLang();new MutationObserver(ciLang).observe(root,{attributes:true,attributeFilter:["data-l"]});
 
 /* work lightbox */
 const lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbp=lb.querySelector("p");
