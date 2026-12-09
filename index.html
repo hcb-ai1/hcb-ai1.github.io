@@ -25,6 +25,7 @@
 {"@context":"https://schema.org","@type":"Person","name":"Hasan Can Bilici","jobTitle":["Video Editor","Graphic Designer"],"email":"mailto:hasancanbilicii@gmail.com","url":"https://hasancanbilici.com/","sameAs":["https://www.linkedin.com/in/hasancanbilici"],"worksFor":{"@type":"Organization","name":"Evrensel Gazetesi"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Kocaeli Üniversitesi"},{"@type":"HighSchool","name":"Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi"}],"knowsAbout":["Video Editing","Post-Production","Audio Mixing","Color Correction","Subtitling","News Video","Social Media Video","Live Production","Graphic Design","Website Design","E-commerce Design","Brand Identity","Mockup Design","Page Layout","DaVinci Resolve","Adobe Premiere Pro","Adobe After Effects","vMix","Adobe Photoshop","Adobe InDesign","Adobe Illustrator","Canva"],"knowsLanguage":["tr","en"]}
 </script>
 <script>/* pick the language before first paint so English visitors never see a Turkish flash (full logic at the end of the page) */
+document.documentElement.classList.add("js");
 try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("hcb-l"),L=q=="en"||q=="tr"?q:s=="en"||s=="tr"?s:null;
 if(!L){var ls=navigator.languages||[navigator.language||""],tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}L=[].some.call(ls,function(x){return/^tr\b/i.test(x)})||tz=="Europe/Istanbul"?"tr":"en"}
 if(L=="en"){document.documentElement.dataset.l="en";document.documentElement.lang="en"}}catch(e){}</script>
@@ -272,6 +273,72 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 @media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.stats{gap:8px}.stats span{font-size:13px}.meter i{width:16px}.meter em{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rec i{animation:none}.w img,.sv{transition:none}.sv:hover{transform:none}.w button:hover img{transform:none}}
+/* ---------- motion layer: everything below only adds movement, the page reads the same without it ---------- */
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--y);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:var(--y);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.links a.on{color:var(--ink)}
+.links a.on::after,.links a:hover::after{transform:scaleX(1)}
+
+/* hero: a soft yellow key light that follows the pointer, the monitor turns toward it */
+#top{position:relative;isolation:isolate}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--mx,75%) var(--my,35%),rgba(255,229,0,.09),transparent 62%)}
+.mon{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.screen img{transform:scale(1.07) translate(var(--px,0px),var(--py,0px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes monin{from{opacity:0;transform:perspective(1200px) rotateY(-16deg) translateX(40px) scale(.95)}}
+.hero h1 span,.role,.lede,.cta,.stats{animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
+.hero h1 span+span{animation-delay:.09s}.role{animation-delay:.2s}.lede{animation-delay:.28s}.cta{animation-delay:.36s}.stats{animation-delay:.44s}
+.mon{animation:monin 1.2s .15s cubic-bezier(.2,.7,.2,1) backwards}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;background:var(--bg2)}
+.mt{display:flex;align-items:center;width:max-content;will-change:transform}
+.mq .i{font:800 clamp(34px,5.2vw,68px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.3px #5c5c5c;padding:0 .3em;white-space:nowrap;transition:color .35s,-webkit-text-stroke-color .35s}
+.mq .i:hover{color:var(--y);-webkit-text-stroke-color:var(--y)}
+.mq .s{color:var(--y);font-size:clamp(18px,2.2vw,28px)}
+
+/* scroll reveal (only when JS runs; removed again once shown so hovers stay snappy) */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* pointer glow on cards and work tiles */
+.sv,.card{position:relative}
+.sv::after,.card::after,.w button::after,.v button::after,.reel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,229,0,.14),transparent 60%);opacity:0;transition:opacity .35s}
+.reel{position:relative}
+.sv:hover::after,.card:hover::after,.w button:hover::after,.v button:hover::after,.reel:hover::after{opacity:1}
+.sv,.w button,.v button{transform-style:preserve-3d}
+.tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .2s!important}
+.card{transition:border-color .3s}
+.card:hover{border-color:#4a4a4a}
+
+/* buttons lean toward the pointer */
+.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .2s}
+
+/* meters fill and timeline clips lay in when they come into view */
+.js .sk .meter i.on{background:#3a3a3a;transition:background .25s}
+.js .sk.in .meter i.on{background:var(--y)}
+.js .sk.in .meter i:nth-child(2){transition-delay:.08s}.js .sk.in .meter i:nth-child(3){transition-delay:.16s}.js .sk.in .meter i:nth-child(4){transition-delay:.24s}.js .sk.in .meter i:nth-child(5){transition-delay:.32s}
+.js .tl .clip{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .tl.in .clip{transform:none}
+.js .tl .clip:nth-child(2){transition-delay:.2s}.js .tl .clip:nth-child(3){transition-delay:.4s}
+.js .tl .ph{opacity:0;transition:opacity .4s 1.3s}.js .tl.in .ph{opacity:1}
+
+/* cursor companion: a yellow ring that trails the pointer and says what a click will do */
+.cur{position:fixed;left:0;top:0;z-index:60;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--y);border-radius:50%;pointer-events:none;display:grid;place-items:center;opacity:0;transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1),background .3s,opacity .3s,border-color .3s}
+.cur.on{opacity:1}
+.cur.link{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(255,229,0,.1)}
+.cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--y);border-color:var(--y)}
+.cur span{font:800 13px/1 Inter,sans-serif;color:#111;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big span{opacity:1}
+.cur.down{transform:scale(.85)}
+
+@media(prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .hero h1 span,.role,.lede,.cta,.stats,.mon{animation:none}
+  .js .tl .clip{transform:none;transition:none}.js .tl .ph{opacity:1}
+  .js .sk .meter i.on{background:var(--y)}
+  .cur{display:none}}
 </style>
 </head>
 <body>
@@ -280,14 +347,14 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   <div class="links">
     <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
     <a href="#yetenekler"><span lang="tr">Yetenekler</span><span lang="en">Skills</span></a>
-    <a href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
     <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
+    <a href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
     <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
   </div>
   <div class="lang" role="group" aria-label="Dil / Language">
     <button id="l-tr" aria-pressed="true">TR</button><button id="l-en" aria-pressed="false">EN</button>
   </div>
-</div></nav>
+</div><div class="prog" aria-hidden="true"></div></nav>
 
 <header class="band" id="top"><div class="wrap">
   <div class="hero">
@@ -317,6 +384,11 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     </div>
   </div>
 </div></header>
+
+<div class="mq" aria-hidden="true">
+  <div class="mt" lang="tr"><span class="i">Video Kurgu</span><span class="s">✦</span><span class="i">Post-Prodüksiyon</span><span class="s">✦</span><span class="i">Canlı Yayın Grafikleri</span><span class="s">✦</span><span class="i">Grafik Tasarım</span><span class="s">✦</span><span class="i">Kurumsal Kimlik</span><span class="s">✦</span><span class="i">Yayın Tasarımı</span><span class="s">✦</span><span class="i">Renk ve Ses</span><span class="s">✦</span></div>
+  <div class="mt" lang="en"><span class="i">Video Editing</span><span class="s">✦</span><span class="i">Post-Production</span><span class="s">✦</span><span class="i">Broadcast Graphics</span><span class="s">✦</span><span class="i">Graphic Design</span><span class="s">✦</span><span class="i">Brand Identity</span><span class="s">✦</span><span class="i">Editorial Design</span><span class="s">✦</span><span class="i">Colour &amp; Sound</span><span class="s">✦</span></div>
+</div>
 
 <section class="band" id="hakkimda"><div class="wrap">
   <div class="about">
@@ -383,6 +455,79 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <h3><span lang="tr">Temel yetkinlikler</span><span lang="en">Core competencies</span></h3>
     <ul lang="tr"><li>Video Kurgu</li><li>Post-Prodüksiyon</li><li>Haber ve Röportaj Kurgusu</li><li>Sosyal Medya Videosu</li><li>Ses Miksajı</li><li>Renk ve Görüntü İyileştirme</li><li>Altyazı</li><li>Çoklu Platform Formatlama</li><li>Canlı Yayın (vMix)</li><li>Canlı Yayın Grafikleri</li><li>Hikâye Anlatımı</li><li>Grafik Tasarım</li><li>Web Sitesi Tasarımı</li><li>E-ticaret Sitesi Tasarımı</li><li>Kurumsal Kimlik</li><li>Gazete Sayfa Mizanpajı</li><li>Tipografi</li><li>Ekip Çalışması</li></ul>
     <ul lang="en"><li>Video Editing</li><li>Post-Production</li><li>News &amp; Interview Editing</li><li>Social Media Video</li><li>Audio Mixing</li><li>Colour &amp; Image Enhancement</li><li>Subtitling</li><li>Multi-Platform Formatting</li><li>Live Production (vMix)</li><li>Broadcast Graphics</li><li>Storytelling</li><li>Graphic Design</li><li>Website Design</li><li>E-commerce Design</li><li>Brand Identity</li><li>Newspaper Page Layout</li><li>Typography</li><li>Teamwork</li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="deneyim"><div class="wrap">
+  <h2><span lang="tr">Deneyim</span><span lang="en">Experience</span></h2>
+  <div class="tl" aria-label="Kariyer zaman çizelgesi / Career timeline">
+    <div class="tlh"><span><b lang="tr">Kariyer zaman çizelgesi</b><b lang="en">Career timeline</b></span><span lang="tr">Her klip bir görev · kırmızı çizgi bugün</span><span lang="en">Each clip is a role · red line is today</span></div>
+    <div class="tls"><div class="grid" id="grid"></div></div>
+  </div>
+  <ol class="jobs" reversed>
+    <li class="job">
+      <div class="when"><span lang="tr">Temmuz 2024 – Günümüz</span><span lang="en">Jul 2024 – Present</span><span class="tc dur" data-s="2024-7"></span></div>
+      <div>
+        <h3><span lang="tr">Video Editör</span><span lang="en">Video Editor</span><span class="now" lang="tr">Şu an</span><span class="now" lang="en">Current</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
+        <ul lang="tr">
+          <li>Güncel haber ve sosyal medya videolarının kurgu, ses miksajı, görüntü iyileştirme, altyazı ve çıktı aşamalarından oluşan tüm post-prodüksiyon sürecini uçtan uca yönetiyorum.</li>
+          <li>Ses miksajı ile renk ve görüntü iyileştirme çalışmalarıyla içeriklerin yayın kalitesi standartlarını yükseltiyorum.</li>
+          <li>Haber ekibiyle yakın iş birliği içinde günlük haber akışına uygun, farklı platformlar için özgün video içerikler üretiyorum.</li>
+        </ul>
+        <ul lang="en">
+          <li>Manage the full post-production workflow for current news and social media videos: editing, audio mixing, image enhancement, subtitling and delivery.</li>
+          <li>Raise broadcast quality standards through audio mixing and colour and image enhancement.</li>
+          <li>Produce original video content for multiple platforms in close collaboration with the newsroom, in step with the daily news cycle.</li>
+        </ul>
+        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> DaVinci Resolve, Adobe Premiere Pro, Adobe After Effects, vMix</p>
+      </div>
+    </li>
+    <li class="job">
+      <div class="when"><span lang="tr">Temmuz 2023 – Ocak 2024</span><span lang="en">Jul 2023 – Jan 2024</span><span class="tc dur" data-s="2023-7" data-e="2024-1"></span></div>
+      <div>
+        <h3><span lang="tr">Sayfa Tasarım Editörü</span><span lang="en">Page Layout Editor</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
+        <ul lang="tr">
+          <li>Adobe InDesign ile günlük gazete sayfalarının mizanpajını hazırladım.</li>
+          <li>Haber, fotoğraf ve başlık yerleşimlerini yayın standartlarına ve gazetenin tasarım diline uygun şekilde düzenledim.</li>
+          <li>Editörler ve yazı işleri ekibiyle koordineli çalışarak günlük baskı sürecinin zamanında tamamlanmasına katkı sağladım.</li>
+          <li>Tipografi ve görsel hiyerarşiyi koruyarak haberlerin etkili ve okunabilir biçimde sunulmasını sağladım.</li>
+        </ul>
+        <ul lang="en">
+          <li>Designed daily newspaper page layouts in Adobe InDesign.</li>
+          <li>Placed stories, photos and headlines in line with publication standards and the paper’s design language.</li>
+          <li>Coordinated with editors and the news desk to keep the daily print cycle on schedule.</li>
+          <li>Maintained typography and visual hierarchy so that stories were clear, effective and readable.</li>
+        </ul>
+        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> Adobe InDesign, Adobe Photoshop, Adobe Illustrator</p>
+      </div>
+    </li>
+    <li class="job">
+      <div class="when"><span lang="tr">Ekim 2021 – Temmuz 2023</span><span lang="en">Oct 2021 – Jul 2023</span><span class="tc dur" data-s="2021-10" data-e="2023-7"></span></div>
+      <div>
+        <h3><span lang="tr">Video Editör</span><span lang="en">Video Editor</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
+        <ul lang="tr">
+          <li>Haber, röportaj ve sosyal medya videolarının kurgu ve post-prodüksiyon süreçlerini yönettim.</li>
+          <li>DaVinci Resolve ile ses dengeleme, altyazı ve görüntü iyileştirme çalışmaları yaptım.</li>
+          <li>İçerikleri haber diline uygun, akıcı ve izleyici odaklı biçimde kurguladım.</li>
+          <li>Ekip içi koordinasyonu sağlayarak farklı platformlara uygun video formatları hazırladım.</li>
+        </ul>
+        <ul lang="en">
+          <li>Managed editing and post-production for news, interview and social media videos.</li>
+          <li>Performed audio balancing, subtitling and image enhancement in DaVinci Resolve.</li>
+          <li>Edited content to be fluent, viewer-focused and consistent with newsroom tone.</li>
+          <li>Coordinated with the team to deliver video formats tailored to each platform.</li>
+        </ul>
+        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> DaVinci Resolve, Adobe Premiere Pro</p>
+      </div>
+    </li>
+  </ol>
+</div></section>
+
+<section class="band alt-bg" id="egitim"><div class="wrap">
+  <h2><span lang="tr">Eğitim</span><span lang="en">Education</span></h2>
+  <div class="edu">
+    <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p lang="tr">İletişim Fakültesi · Radyo, Televizyon ve Sinema</p><p lang="en">Faculty of Communication · Radio, Television and Cinema</p><p>Kocaeli</p></div>
+    <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p lang="tr">Web Tasarım</p><p lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
   </div>
 </div></section>
 
@@ -526,79 +671,6 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   </div>
 </div></section>
 
-<section class="band alt-bg" id="deneyim"><div class="wrap">
-  <h2><span lang="tr">Deneyim</span><span lang="en">Experience</span></h2>
-  <div class="tl" aria-label="Kariyer zaman çizelgesi / Career timeline">
-    <div class="tlh"><span><b lang="tr">Kariyer zaman çizelgesi</b><b lang="en">Career timeline</b></span><span lang="tr">Her klip bir görev · kırmızı çizgi bugün</span><span lang="en">Each clip is a role · red line is today</span></div>
-    <div class="tls"><div class="grid" id="grid"></div></div>
-  </div>
-  <ol class="jobs" reversed>
-    <li class="job">
-      <div class="when"><span lang="tr">Temmuz 2024 – Günümüz</span><span lang="en">Jul 2024 – Present</span><span class="tc dur" data-s="2024-7"></span></div>
-      <div>
-        <h3><span lang="tr">Video Editör</span><span lang="en">Video Editor</span><span class="now" lang="tr">Şu an</span><span class="now" lang="en">Current</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
-        <ul lang="tr">
-          <li>Güncel haber ve sosyal medya videolarının kurgu, ses miksajı, görüntü iyileştirme, altyazı ve çıktı aşamalarından oluşan tüm post-prodüksiyon sürecini uçtan uca yönetiyorum.</li>
-          <li>Ses miksajı ile renk ve görüntü iyileştirme çalışmalarıyla içeriklerin yayın kalitesi standartlarını yükseltiyorum.</li>
-          <li>Haber ekibiyle yakın iş birliği içinde günlük haber akışına uygun, farklı platformlar için özgün video içerikler üretiyorum.</li>
-        </ul>
-        <ul lang="en">
-          <li>Manage the full post-production workflow for current news and social media videos: editing, audio mixing, image enhancement, subtitling and delivery.</li>
-          <li>Raise broadcast quality standards through audio mixing and colour and image enhancement.</li>
-          <li>Produce original video content for multiple platforms in close collaboration with the newsroom, in step with the daily news cycle.</li>
-        </ul>
-        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> DaVinci Resolve, Adobe Premiere Pro, Adobe After Effects, vMix</p>
-      </div>
-    </li>
-    <li class="job">
-      <div class="when"><span lang="tr">Temmuz 2023 – Ocak 2024</span><span lang="en">Jul 2023 – Jan 2024</span><span class="tc dur" data-s="2023-7" data-e="2024-1"></span></div>
-      <div>
-        <h3><span lang="tr">Sayfa Tasarım Editörü</span><span lang="en">Page Layout Editor</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
-        <ul lang="tr">
-          <li>Adobe InDesign ile günlük gazete sayfalarının mizanpajını hazırladım.</li>
-          <li>Haber, fotoğraf ve başlık yerleşimlerini yayın standartlarına ve gazetenin tasarım diline uygun şekilde düzenledim.</li>
-          <li>Editörler ve yazı işleri ekibiyle koordineli çalışarak günlük baskı sürecinin zamanında tamamlanmasına katkı sağladım.</li>
-          <li>Tipografi ve görsel hiyerarşiyi koruyarak haberlerin etkili ve okunabilir biçimde sunulmasını sağladım.</li>
-        </ul>
-        <ul lang="en">
-          <li>Designed daily newspaper page layouts in Adobe InDesign.</li>
-          <li>Placed stories, photos and headlines in line with publication standards and the paper’s design language.</li>
-          <li>Coordinated with editors and the news desk to keep the daily print cycle on schedule.</li>
-          <li>Maintained typography and visual hierarchy so that stories were clear, effective and readable.</li>
-        </ul>
-        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> Adobe InDesign, Adobe Photoshop, Adobe Illustrator</p>
-      </div>
-    </li>
-    <li class="job">
-      <div class="when"><span lang="tr">Ekim 2021 – Temmuz 2023</span><span lang="en">Oct 2021 – Jul 2023</span><span class="tc dur" data-s="2021-10" data-e="2023-7"></span></div>
-      <div>
-        <h3><span lang="tr">Video Editör</span><span lang="en">Video Editor</span><span class="co">Evrensel Gazetesi · İstanbul</span></h3>
-        <ul lang="tr">
-          <li>Haber, röportaj ve sosyal medya videolarının kurgu ve post-prodüksiyon süreçlerini yönettim.</li>
-          <li>DaVinci Resolve ile ses dengeleme, altyazı ve görüntü iyileştirme çalışmaları yaptım.</li>
-          <li>İçerikleri haber diline uygun, akıcı ve izleyici odaklı biçimde kurguladım.</li>
-          <li>Ekip içi koordinasyonu sağlayarak farklı platformlara uygun video formatları hazırladım.</li>
-        </ul>
-        <ul lang="en">
-          <li>Managed editing and post-production for news, interview and social media videos.</li>
-          <li>Performed audio balancing, subtitling and image enhancement in DaVinci Resolve.</li>
-          <li>Edited content to be fluent, viewer-focused and consistent with newsroom tone.</li>
-          <li>Coordinated with the team to deliver video formats tailored to each platform.</li>
-        </ul>
-        <p class="tools"><b lang="tr">Araçlar:</b><b lang="en">Tools:</b> DaVinci Resolve, Adobe Premiere Pro</p>
-      </div>
-    </li>
-  </ol>
-</div></section>
-
-<section class="band" id="egitim"><div class="wrap">
-  <h2><span lang="tr">Eğitim</span><span lang="en">Education</span></h2>
-  <div class="edu">
-    <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p lang="tr">İletişim Fakültesi · Radyo, Televizyon ve Sinema</p><p lang="en">Faculty of Communication · Radio, Television and Cinema</p><p>Kocaeli</p></div>
-    <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p lang="tr">Web Tasarım</p><p lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
-  </div>
-</div></section>
-
 <dialog id="lb" aria-label="Görsel"><button id="lbx" aria-label="Kapat / Close">×</button><img alt=""><p></p></dialog>
 
 <section class="band contact" id="iletisim"><div class="wrap cgrid">
@@ -727,6 +799,99 @@ document.querySelectorAll(".v button.yt").forEach(b=>{
     b.replaceWith(f);f.focus();
   });
 });
+</script>
+<script>
+/* motion layer: reveals, counters, scroll progress, nav highlight, marquee, pointer effects */
+{
+const root=document.documentElement;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+const en=()=>root.dataset.l=="en";
+
+/* scroll progress + nav highlight */
+const prog=document.querySelector(".prog");
+const onScroll=()=>{const m=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const navA=[...document.querySelectorAll(".links a")];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id], body > section[id]").forEach(s=>spy.observe(s));
+
+/* reveal on scroll, staggered within each batch */
+const sel="section h2, .about p, .about .extra, .sv, .sk .card, .kw h3, .kw li, .tl, .job, .edu .card, .wcat, .wg .wh, .wcl, .w, .v, .reel, .credit, .contact .clist, .contact p";
+const items=[...document.querySelectorAll(sel)];
+if(!still){
+  items.forEach(el=>el.classList.add("rv"));
+  const io=new IntersectionObserver(es=>{
+    const shown=es.filter(e=>e.isIntersecting).map(e=>e.target).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+    shown.forEach((el,i)=>{const d=Math.min(i*.06,.5);el.style.setProperty("--d",d+"s");el.classList.add("in");io.unobserve(el);
+      setTimeout(()=>{el.classList.remove("rv","in");el.style.removeProperty("--d")},950+d*1000)});
+  },{rootMargin:"0px 0px -4% 0px",threshold:.01});
+  items.forEach(el=>io.observe(el));
+  /* safety net: at the bottom of the page nothing stays hidden */
+  addEventListener("scroll",()=>{if(innerHeight+scrollY>=root.scrollHeight-4)document.querySelectorAll(".rv:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")})},{passive:true});
+}
+/* meters and timeline play when seen */
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");once.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("in"):once.observe(el));
+
+/* hero numbers count up */
+if(!still)document.querySelectorAll(".stats b").forEach(b=>{
+  setTimeout(()=>{const txt=b.textContent,m=txt.match(/[\d.]+/);if(!m)return;const target=+m[0].replace(/\./g,""),pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
+    const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},450)});
+
+/* marquee: drifts on its own, speeds up with scrolling, only runs while visible */
+const mq=document.querySelector(".mq");
+if(mq){
+  mq.querySelectorAll(".mt").forEach(t=>{const html=t.innerHTML;t.innerHTML=html+html+html+html});
+  let x=0,vel=0,lastY=scrollY,run=false,raf=0;
+  addEventListener("scroll",()=>{vel+=Math.abs(scrollY-lastY)*.12;lastY=scrollY},{passive:true});
+  const loop=()=>{const t=mq.querySelector(en()?'.mt[lang=en]':'.mt[lang=tr]');const half=t.scrollWidth/2;
+    vel*=.92;x-=(still?0:.6)+Math.min(vel,30);if(half&&-x>=half)x+=half;t.style.transform=`translate3d(${x}px,0,0)`;if(run)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(([e])=>{run=e.isIntersecting&&!still;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(loop)}).observe(mq);
+}
+
+if(fine&&!still){
+  /* hero key light + monitor tilt */
+  const top=document.getElementById("top"),mon=document.querySelector(".mon"),img=mon.querySelector(".screen img");
+  top.addEventListener("pointermove",e=>{const r=top.getBoundingClientRect();top.style.setProperty("--mx",e.clientX-r.left+"px");top.style.setProperty("--my",e.clientY-r.top+"px");
+    const m=mon.getBoundingClientRect(),nx=(e.clientX-(m.left+m.width/2))/innerWidth,ny=(e.clientY-(m.top+m.height/2))/innerHeight;
+    mon.style.setProperty("--ry",(nx*16).toFixed(2)+"deg");mon.style.setProperty("--rx",(-ny*12).toFixed(2)+"deg");
+    img.style.setProperty("--px",(-nx*18).toFixed(1)+"px");img.style.setProperty("--py",(-ny*14).toFixed(1)+"px")});
+  top.addEventListener("pointerleave",()=>{["--ry","--rx"].forEach(p=>mon.style.setProperty(p,"0deg"));["--px","--py"].forEach(p=>img.style.setProperty(p,"0px"))});
+
+  /* glow follows the pointer inside cards; cards and tiles tilt slightly */
+  document.querySelectorAll(".sv,.card,.w button,.v button,.reel").forEach(el=>{
+    const tilt=el.matches(".sv,.w:not(.wide) button,.v button");if(tilt)el.classList.add("tilt");
+    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;el.style.setProperty("--mx",x+"px");el.style.setProperty("--my",y+"px");
+      if(tilt&&!el.closest(".rv")){const k=el.matches(".sv")?7:5;el.style.transform=`perspective(900px) rotateX(${((.5-y/r.height)*k).toFixed(2)}deg) rotateY(${((x/r.width-.5)*k).toFixed(2)}deg) translateY(-3px)`}});
+    el.addEventListener("pointerleave",()=>{if(tilt)el.style.transform=""});
+  });
+
+  /* buttons lean toward the pointer */
+  document.querySelectorAll(".btn,.lang,.ci button").forEach(b=>{
+    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*10}px,${((e.clientY-r.top)/r.height-.5)*8}px)`});
+    b.addEventListener("pointerleave",()=>{b.style.transform=""});
+  });
+
+  /* cursor companion */
+  const c=document.createElement("div");c.className="cur";c.setAttribute("aria-hidden","true");c.innerHTML="<span></span>";document.body.appendChild(c);
+  const lab=c.firstChild;let mx=-100,my=-100,cx=-100,cy=-100;
+  addEventListener("pointermove",e=>{if(e.pointerType!="mouse")return;mx=e.clientX;my=e.clientY;c.classList.add("on")},{passive:true});
+  document.addEventListener("pointerleave",()=>c.classList.remove("on"));
+  addEventListener("pointerdown",()=>c.classList.add("down"));addEventListener("pointerup",()=>c.classList.remove("down"));
+  const label=t=>{
+    if(t.closest("dialog"))return null;
+    if(t.closest(".v button,.reel,video"))return en()?"Play":"İzle";
+    if(t.closest(".w button"))return en()?"View":"Büyüt";
+    if(t.closest(".sv"))return en()?"Examples":"Örnekler";
+    if(t.closest("a,button"))return "";
+    return null};
+  document.addEventListener("pointerover",e=>{const l=label(e.target);c.classList.toggle("big",!!l);c.classList.toggle("link",l==="");if(l)lab.textContent=l});
+  const lb=document.getElementById("lb");
+  const follow=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;c.style.translate=`${cx.toFixed(1)}px ${cy.toFixed(1)}px`;c.style.visibility=lb&&lb.open?"hidden":"";requestAnimationFrame(follow)};follow();
+}
+}
 </script>
 </body>
 </html>
