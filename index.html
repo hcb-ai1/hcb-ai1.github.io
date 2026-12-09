@@ -133,6 +133,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .job li::marker{color:var(--y)}
 .now{display:inline-block;background:var(--y);color:#111;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:3px}
 
+/* showreel */
+.reel{margin-top:28px;background:#0c0c0c;border:1px solid #2e2e2e;border-radius:14px;padding:10px;box-shadow:0 30px 60px -30px #000}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
+#showreel{padding-top:clamp(8px,2vw,24px)}
+
 /* skills & services */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .sv{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
@@ -274,6 +279,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
+    <a href="#showreel">Showreel</a>
     <a href="#yetenekler"><span lang="tr">Yetenekler</span><span lang="en">Skills</span></a>
     <a href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
     <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
@@ -292,7 +298,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
       <p class="role"><span lang="tr">Video Editör &amp; Grafik Tasarımcı</span><span lang="en">Video Editor &amp; Graphic Designer</span></p>
       <p class="lede"><span lang="tr">Video kurgu ve post-prodüksiyon, canlı yayın grafikleri, grafik tasarım ve kurumsal kimlik. Habercilikten markalara, hikâyeyi hem kurguda hem tasarımda net ve güçlü anlatan işler üretiyorum.</span><span lang="en">Video editing and post-production, live broadcast graphics, graphic design and brand identity. From the newsroom to brands, I make work that tells the story clearly and powerfully, in the edit and on the page.</span></p>
       <div class="cta">
-        <a class="btn p" href="#calismalar"><span lang="tr">Çalışmaları gör</span><span lang="en">See my work</span></a>
+        <a class="btn p" href="#showreel" id="play-reel">▶ <span lang="tr">Showreel'i izle</span><span lang="en">Watch showreel</span></a>
+        <a class="btn s" href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
         <a class="btn s" href="#iletisim"><span lang="tr">İletişime geç</span><span lang="en">Get in touch</span></a>
         <a class="btn s" href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -312,6 +319,15 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     </div>
   </div>
 </div></header>
+
+<section class="band" id="showreel"><div class="wrap">
+  <h2>Showreel<small lang="tr">Evrensel için kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki · 1:52</small><small lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited for Evrensel · 1:52</small></h2>
+  <div class="reel">
+    <video controls preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
+      <source src="video/showreel.mp4" type="video/mp4">
+    </video>
+  </div>
+</div></section>
 
 <section class="band alt-bg" id="yetenekler"><div class="wrap">
   <h2><span lang="tr">Yetenekler ve hizmetler</span><span lang="en">Skills &amp; services</span><small lang="tr">Neler yapıyorum, hangi araçlarla</small><small lang="en">What I do, and the tools I use</small></h2>
@@ -654,6 +670,10 @@ document.getElementById("l-en").addEventListener("click",()=>setL("en",1));
    let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
    l=langs.some(x=>/^tr\b/i.test(x))||tz=="Europe/Istanbul"?"tr":"en"}
  setL(l)}
+
+/* hero button: scroll to the reel and start it */
+document.getElementById("play-reel").addEventListener("click",e=>{e.preventDefault();const v=document.querySelector("#showreel video");
+  v.scrollIntoView({behavior:still?"auto":"smooth",block:"center"});history.replaceState(null,"",location.search+"#showreel");v.play().catch(()=>{})});
 
 /* copy email */
 const cb=document.getElementById("copy");
