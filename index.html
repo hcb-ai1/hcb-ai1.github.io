@@ -148,7 +148,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
 .sv{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .sv:hover,.sv:focus-visible{border-color:var(--y);transform:translateY(-2px);outline:none}
-.sv .n{color:var(--y);font-size:14px}
 .sv h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}
 .sv p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
 .sv .tools2{font-size:13.5px;color:#dcdcd8;font-weight:600;margin-top:auto;padding-top:6px}
@@ -433,8 +432,6 @@ nav .wrap{padding:6px 8px 6px 22px}
 html{scroll-padding-top:84px}
 
 /* works: numbered groups, showreel with its own play card */
-#calismalar .wrap{counter-reset:wg}
-.wg .wh h3::before{counter-increment:wg;content:counter(wg,decimal-leading-zero);display:block;font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);letter-spacing:.1em;margin-bottom:10px}
 .wh h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
 .reel{overflow:hidden}
 .rp{all:unset;position:absolute;inset:10px;z-index:2;cursor:pointer;display:flex;align-items:flex-end;gap:18px;padding:clamp(16px,3vw,34px);border-radius:6px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%)}
@@ -599,25 +596,25 @@ html{scroll-padding-top:84px}
   <p class="kick"><span lang="tr">Yetenekler</span><span lang="en">Skills</span></p>
   <h2><span lang="tr">Neler yapıyorum, <em>hangi araçlarla</em></span><span lang="en">What I do, <em>and the tools I use</em></span></h2>
   <div class="svc">
-    <a class="sv" href="#video-kurgu"><span class="n tc">01</span>
+    <a class="sv" href="#video-kurgu">
       <h3><span lang="tr">Video kurgu ve post-prodüksiyon</span><span lang="en">Video editing &amp; post-production</span></h3>
       <p lang="tr">Haber, röportaj, açıklayıcı ve sosyal medya videoları: kurgu, ses miksajı, renk ve görüntü iyileştirme, altyazı, her platforma uygun çıktı.</p>
       <p lang="en">News, interview, explainer and social media videos: editing, audio mixing, colour and image enhancement, subtitles, delivery for every platform.</p>
       <span class="tools2">DaVinci Resolve · Premiere Pro · After Effects</span>
       <span class="go"><span lang="tr">Örnekleri gör</span><span lang="en">See examples</span> →</span></a>
-    <a class="sv" href="#vmix-overlay"><span class="n tc">02</span>
+    <a class="sv" href="#vmix-overlay">
       <h3><span lang="tr">Canlı yayın ve yayın grafikleri</span><span lang="en">Live production &amp; broadcast graphics</span></h3>
       <p lang="tr">vMix ile canlı yayın: kamera key düzenleri, çerçeveler, isim bantları, veri ekranları; YouTube kapak tasarımları.</p>
       <p lang="en">Live production in vMix: camera key layouts, frames, name straps, data screens; YouTube thumbnail design.</p>
       <span class="tools2">vMix · Photoshop</span>
       <span class="go"><span lang="tr">Örnekleri gör</span><span lang="en">See examples</span> →</span></a>
-    <a class="sv" href="#kurumsal-kimlik"><span class="n tc">03</span>
+    <a class="sv" href="#kurumsal-kimlik">
       <h3><span lang="tr">Grafik tasarım ve kurumsal kimlik</span><span lang="en">Graphic design &amp; brand identity</span></h3>
       <p lang="tr">Logo uygulamaları ve mockup, gazete sayfa mizanpajı, özel ek kapakları ve ilanlar, yapay zekâ ile görsel üretimi.</p>
       <p lang="en">Logo applications and mockups, newspaper page layout, supplement covers and ads, AI image generation.</p>
       <span class="tools2">Photoshop · InDesign · Illustrator · Canva · Midjourney</span>
       <span class="go"><span lang="tr">Örnekleri gör</span><span lang="en">See examples</span> →</span></a>
-    <a class="sv" href="#web-tasarim"><span class="n tc">04</span>
+    <a class="sv" href="#web-tasarim">
       <h3><span lang="tr">Web sitesi tasarımı</span><span lang="en">Website design</span></h3>
       <p lang="tr">Kurumsal ve e-ticaret siteleri: ürün katalogları, kampanya alanları, teklif formları, mobil uyumlu arayüzler.</p>
       <p lang="en">Corporate and e-commerce sites: product catalogues, campaign areas, quote forms, mobile-friendly interfaces.</p>
