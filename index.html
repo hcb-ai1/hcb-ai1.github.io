@@ -134,9 +134,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px m
 .now{display:inline-block;background:var(--y);color:#111;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:3px}
 
 /* showreel */
-.reel{margin-top:28px;background:#0c0c0c;border:1px solid #2e2e2e;border-radius:14px;padding:10px;box-shadow:0 30px 60px -30px #000}
+.reel{max-width:1000px;background:#0c0c0c;border:1px solid #2e2e2e;border-radius:14px;padding:10px;box-shadow:0 30px 60px -30px #000}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
-#showreel{padding-top:clamp(8px,2vw,24px)}
 
 /* skills & services */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
@@ -279,11 +278,10 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
-    <a href="#showreel">Showreel</a>
+    <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
     <a href="#yetenekler"><span lang="tr">Yetenekler</span><span lang="en">Skills</span></a>
     <a href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
     <a href="#deneyim"><span lang="tr">Deneyim</span><span lang="en">Experience</span></a>
-    <a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a>
     <a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a>
   </div>
   <div class="lang" role="group" aria-label="Dil / Language">
@@ -320,12 +318,22 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   </div>
 </div></header>
 
-<section class="band" id="showreel"><div class="wrap">
-  <h2>Showreel<small lang="tr">Evrensel için kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki · 1:52</small><small lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited for Evrensel · 1:52</small></h2>
-  <div class="reel">
-    <video controls preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
-      <source src="video/showreel.mp4" type="video/mp4">
-    </video>
+<section class="band" id="hakkimda"><div class="wrap">
+  <div class="about">
+  <h2><span lang="tr">Hakkımda</span><span lang="en">About me</span><small lang="tr">Kurgu masasının başındaki hikâye anlatıcısı</small><small lang="en">A storyteller at the edit desk</small></h2>
+  <div>
+  <div lang="tr">
+    <p>Video kurguyu grafik tasarımla birleştiren bir görsel anlatıcıyım: haber ve sosyal medya videoları, canlı yayın grafikleri, basılı yayın tasarımı ve kurumsal kimlik.</p>
+    <p>Evrensel Gazetesi'nde 5 yıla yakın süredir video kurgu ve post-prodüksiyon süreçlerini uçtan uca yürütüyorum. 1.000'den fazla projede DaVinci Resolve ve Adobe Premiere Pro ile kurgu, ses miksajı, renk ve görüntü iyileştirme, altyazı ve farklı platformlara uygun çıktı hazırlama işlerini üstlendim; hikâye anlatımını merkeze alarak yaratıcı fikirleri güçlü kurgulara dönüştürdüm.</p>
+    <p>Grafik tarafında Adobe InDesign ile günlük gazete sayfa mizanpajı hazırladım; Photoshop, Illustrator ve Canva ile grafik ve kurumsal kimlik çalışmaları üretiyor, kurumsal web siteleri tasarlıyorum. Detay odaklı, ekip çalışmasına yatkın ve yeni anlatım biçimlerine açık biri olarak yayın standartlarına uygun, izleyicide duygusal etki bırakan içerikler hazırlıyorum.</p>
+  </div>
+  <div lang="en">
+    <p>A visual storyteller who brings video editing and graphic design together: news and social media video, live broadcast graphics, print design and brand identity.</p>
+    <p>For nearly five years at Evrensel Gazetesi I have run video editing and post-production end to end. Across more than 1,000 projects I have handled editing, audio mixing, colour and image enhancement, subtitling and multi-platform delivery in DaVinci Resolve and Adobe Premiere Pro, turning creative ideas into compelling stories with storytelling at the centre.</p>
+    <p>On the design side I built daily newspaper page layouts in Adobe InDesign and create graphics and brand identity work in Photoshop, Illustrator and Canva, as well as designing corporate websites. Detail-oriented, collaborative and open to new forms of storytelling, I produce broadcast-ready content that leaves an emotional impact on viewers.</p>
+  </div>
+  <div class="extra"><div class="chip"><span lang="tr">Dil</span><span lang="en">Language</span><b lang="tr">Türkçe · Ana dil &nbsp;|&nbsp; İngilizce · Giriş seviyesi</b><b lang="en">Turkish · Native &nbsp;|&nbsp; English · Elementary</b></div></div>
+  </div>
   </div>
 </div></section>
 
@@ -381,6 +389,7 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 <section class="band" id="calismalar"><div class="wrap">
   <h2><span lang="tr">Çalışmalar</span><span lang="en">Selected work</span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
   <div class="wcat" role="navigation" aria-label="Çalışma kategorileri / Work categories">
+    <a href="#showreel">Showreel</a>
     <a href="#video-kurgu"><span lang="tr">Video kurgu</span><span lang="en">Video editing</span></a>
     <a href="#vmix-overlay"><span lang="tr">vMix overlay</span><span lang="en">vMix overlays</span></a>
     <a href="#youtube-kapak"><span lang="tr">YouTube kapakları</span><span lang="en">YouTube thumbnails</span></a>
@@ -388,6 +397,16 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <a href="#kurumsal-kimlik"><span lang="tr">Kurumsal kimlik</span><span lang="en">Brand identity</span></a>
     <a href="#yapay-zeka"><span lang="tr">Yapay zekâ görselleri</span><span lang="en">AI imagery</span></a>
     <a href="#web-tasarim"><span lang="tr">Web tasarım</span><span lang="en">Web design</span></a>
+  </div>
+
+  <div class="wg" id="showreel">
+    <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:52 · Evrensel Gazetesi</span><span lang="en">1:52 · Evrensel newspaper</span></span></h3>
+      <p lang="tr">Kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki.</p><p lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited.</p></div>
+    <div class="reel">
+    <video controls preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
+      <source src="video/showreel.mp4" type="video/mp4">
+    </video>
+    </div>
   </div>
 
   <div class="wg" id="video-kurgu">
@@ -572,31 +591,15 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   </ol>
 </div></section>
 
-<dialog id="lb" aria-label="Görsel"><button id="lbx" aria-label="Kapat / Close">×</button><img alt=""><p></p></dialog>
-
-<section class="band" id="hakkimda"><div class="wrap">
-  <div class="about">
-  <h2><span lang="tr">Hakkımda</span><span lang="en">About me</span><small lang="tr">Kurgu masasının başındaki hikâye anlatıcısı</small><small lang="en">A storyteller at the edit desk</small></h2>
-  <div>
-  <div lang="tr">
-    <p>Video kurguyu grafik tasarımla birleştiren bir görsel anlatıcıyım: haber ve sosyal medya videoları, canlı yayın grafikleri, basılı yayın tasarımı ve kurumsal kimlik.</p>
-    <p>Evrensel Gazetesi'nde 5 yıla yakın süredir video kurgu ve post-prodüksiyon süreçlerini uçtan uca yürütüyorum. 1.000'den fazla projede DaVinci Resolve ve Adobe Premiere Pro ile kurgu, ses miksajı, renk ve görüntü iyileştirme, altyazı ve farklı platformlara uygun çıktı hazırlama işlerini üstlendim; hikâye anlatımını merkeze alarak yaratıcı fikirleri güçlü kurgulara dönüştürdüm.</p>
-    <p>Grafik tarafında Adobe InDesign ile günlük gazete sayfa mizanpajı hazırladım; Photoshop, Illustrator ve Canva ile grafik ve kurumsal kimlik çalışmaları üretiyor, kurumsal web siteleri tasarlıyorum. Detay odaklı, ekip çalışmasına yatkın ve yeni anlatım biçimlerine açık biri olarak yayın standartlarına uygun, izleyicide duygusal etki bırakan içerikler hazırlıyorum.</p>
-  </div>
-  <div lang="en">
-    <p>A visual storyteller who brings video editing and graphic design together: news and social media video, live broadcast graphics, print design and brand identity.</p>
-    <p>For nearly five years at Evrensel Gazetesi I have run video editing and post-production end to end. Across more than 1,000 projects I have handled editing, audio mixing, colour and image enhancement, subtitling and multi-platform delivery in DaVinci Resolve and Adobe Premiere Pro, turning creative ideas into compelling stories with storytelling at the centre.</p>
-    <p>On the design side I built daily newspaper page layouts in Adobe InDesign and create graphics and brand identity work in Photoshop, Illustrator and Canva, as well as designing corporate websites. Detail-oriented, collaborative and open to new forms of storytelling, I produce broadcast-ready content that leaves an emotional impact on viewers.</p>
-  </div>
-  <div class="extra"><div class="chip"><span lang="tr">Dil</span><span lang="en">Language</span><b lang="tr">Türkçe · Ana dil &nbsp;|&nbsp; İngilizce · Giriş seviyesi</b><b lang="en">Turkish · Native &nbsp;|&nbsp; English · Elementary</b></div></div>
-  </div>
-  </div>
-  <h3 class="subh" id="egitim"><span lang="tr">Eğitim</span><span lang="en">Education</span></h3>
+<section class="band" id="egitim"><div class="wrap">
+  <h2><span lang="tr">Eğitim</span><span lang="en">Education</span></h2>
   <div class="edu">
     <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p lang="tr">İletişim Fakültesi · Radyo, Televizyon ve Sinema</p><p lang="en">Faculty of Communication · Radio, Television and Cinema</p><p>Kocaeli</p></div>
     <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p lang="tr">Web Tasarım</p><p lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
   </div>
 </div></section>
+
+<dialog id="lb" aria-label="Görsel"><button id="lbx" aria-label="Kapat / Close">×</button><img alt=""><p></p></dialog>
 
 <section class="band contact" id="iletisim"><div class="wrap cgrid">
   <div>
