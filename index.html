@@ -26,12 +26,14 @@
 </script>
 <script>/* pick the language before first paint so English visitors never see a Turkish flash (full logic at the end of the page) */
 document.documentElement.classList.add("js");
+/* the slate intro plays once per visit */
+try{if(sessionStorage.getItem("hcb-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("seen");else sessionStorage.setItem("hcb-intro","1")}catch(e){document.documentElement.classList.add("seen")}
 try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("hcb-l"),L=q=="en"||q=="tr"?q:s=="en"||s=="tr"?s:null;
 if(!L){var ls=navigator.languages||[navigator.language||""],tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}L=[].some.call(ls,function(x){return/^tr\b/i.test(x)})||tz=="Europe/Istanbul"?"tr":"en"}
 if(L=="en"){document.documentElement.dataset.l="en";document.documentElement.lang="en"}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a personal site for a video editor, confident and warm
    IDEA his edit suite at night: a program monitor and an NLE timeline, in the black and yellow of his CV
@@ -339,9 +341,76 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
   .js .tl .clip{transform:none;transition:none}.js .tl .ph{opacity:1}
   .js .sk .meter i.on{background:var(--y)}
   .cur{display:none}}
+
+/* ---------- editorial layer: section labels, serif accents, statement, floating nav, slate intro ---------- */
+em{font-style:normal}
+h1 em,h2 em,.role em,.state em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--y)}
+h2{color:var(--ink);font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:15em}
+h2 em{font-size:1.1em;line-height:.9}
+.kick{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:var(--y);font-weight:600;display:inline-flex;align-items:center;gap:12px}
+.kick b::after{content:"";width:32px;height:1px;background:#4a4a4a}
+.contact .kick{color:#3a3a00}.contact .kick b{color:#111}.contact .kick b::after{background:#111}
+.contact h2{font-size:clamp(40px,6.4vw,88px);max-width:11em}
+.contact h2 em{color:#111}
+
+/* hero */
+.hk{margin-bottom:22px;text-transform:none;letter-spacing:.04em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(255,229,0,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,229,0,0)}100%{box-shadow:0 0 0 0 rgba(255,229,0,0)}}
+.hero h1{font-size:clamp(50px,7.6vw,108px);letter-spacing:-.05em;line-height:.93}
+.role{color:var(--ink);font-weight:600}
+.role em{font-size:1.14em}
+.hk{animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
+.hk{--ad:0s}.hero h1 span{--ad:.06s}.hero h1 span+span{--ad:.14s}.role{--ad:.24s}.lede{--ad:.32s}.cta{--ad:.4s}.stats{--ad:.48s}
+.hk,.hero h1 span,.role,.lede,.cta,.stats{animation-delay:calc(var(--intro,0s) + var(--ad,0s))}
+.mon{animation-delay:calc(var(--intro,0s) + .2s)}
+
+/* about: a statement that lights up word by word as it scrolls past */
+.state{font-size:clamp(26px,3.5vw,48px);line-height:1.18;font-weight:600;letter-spacing:-.028em;max-width:21em;margin:0 0 clamp(40px,6vw,80px);text-wrap:pretty}
+.state em{font-size:1.08em}
+.scrub .wd{opacity:.16;transition:opacity .2s linear}
+.about h2{font-size:clamp(28px,3.2vw,42px);max-width:9em}
+.about p:first-child{font-weight:400;color:inherit}
+
+/* floating pill navigation */
+nav{top:12px;margin:12px max(2vw,10px) 0;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,#101010 80%,transparent);overflow:hidden;box-shadow:0 10px 30px -18px #000}
+nav .wrap{padding:6px 8px 6px 22px}
+.lang{border-radius:999px}
+html{scroll-padding-top:84px}
+
+/* works: numbered groups, showreel with its own play card */
+#calismalar .wrap{counter-reset:wg}
+.wg .wh h3::before{counter-increment:wg;content:counter(wg,decimal-leading-zero);display:block;font:600 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);letter-spacing:.1em;margin-bottom:10px}
+.wh h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.reel{overflow:hidden}
+.rp{all:unset;position:absolute;inset:10px;z-index:2;cursor:pointer;display:flex;align-items:flex-end;gap:18px;padding:clamp(16px,3vw,34px);border-radius:6px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 58%)}
+.rp .pb{position:relative;flex:none;width:clamp(60px,7.5vw,96px);aspect-ratio:1;border-radius:50%;background:var(--y);font-size:clamp(13px,1.6vw,20px);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.rp .pb::after{content:"";position:absolute;left:56%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.75em 0 .75em 1.2em;border-color:transparent transparent transparent #111}
+.rp:hover .pb{transform:scale(1.08)}
+.rpt b{display:block;font-size:clamp(20px,2.6vw,34px);font-weight:800;letter-spacing:-.025em;color:#fff;line-height:1.1}
+.rpt .tc{color:var(--y);font-size:14px}
+.rp:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.reel.playing .rp{display:none}
+
+/* slate intro: CSS alone plays it and takes it away, so it can never get stuck */
+#intro{display:none}
+.js:not(.seen){--intro:1.2s}
+.js:not(.seen) #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#0c0c0c;animation:introOut .85s 1.1s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
+.in-c{display:grid;justify-items:center;gap:16px}
+.in-l{font:800 clamp(64px,11vw,132px)/1 Inter,system-ui,sans-serif;letter-spacing:-.06em;color:var(--y);animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.in-tc{color:var(--mute);font-size:15px}
+.in-bar{width:200px;height:2px;background:#2a2a2a;overflow:hidden}
+.in-bar i{display:block;height:100%;background:var(--y);transform-origin:0 50%;animation:bar 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media(max-width:700px){.links a{flex:none}nav{border-radius:20px}nav .wrap{padding:6px 8px 0 16px}html{scroll-padding-top:124px}}
+@media(prefers-reduced-motion:reduce){.scrub .wd{opacity:1}.dot{animation:none}#intro{display:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-c"><span class="in-l">HCB</span><span class="tc in-tc">00:00:00:00</span><span class="in-bar"><i></i></span></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">HCB</a>
   <div class="links">
@@ -359,8 +428,9 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 <header class="band" id="top"><div class="wrap">
   <div class="hero">
     <div>
+      <p class="kick hk"><i class="dot" aria-hidden="true"></i><span lang="tr">İstanbul · Türkiye</span><span lang="en">Istanbul · Türkiye</span></p>
       <h1><span>Hasan Can</span><span>Bilici</span></h1>
-      <p class="role"><span lang="tr">Video Editör &amp; Grafik Tasarımcı</span><span lang="en">Video Editor &amp; Graphic Designer</span></p>
+      <p class="role"><span lang="tr">Video Editör &amp; <em>Grafik Tasarımcı</em></span><span lang="en">Video Editor &amp; <em>Graphic Designer</em></span></p>
       <p class="lede"><span lang="tr">Video kurgu ve post-prodüksiyon, canlı yayın grafikleri, grafik tasarım ve kurumsal kimlik. Habercilikten markalara, hikâyeyi hem kurguda hem tasarımda net ve güçlü anlatan işler üretiyorum.</span><span lang="en">Video editing and post-production, live broadcast graphics, graphic design and brand identity. From the newsroom to brands, I make work that tells the story clearly and powerfully, in the edit and on the page.</span></p>
       <div class="cta">
         <a class="btn p" href="#showreel" id="play-reel">▶ <span lang="tr">Showreel'i izle</span><span lang="en">Watch showreel</span></a>
@@ -391,16 +461,17 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 </div>
 
 <section class="band" id="hakkimda"><div class="wrap">
+  <p class="kick"><b>01</b><span lang="tr">Hakkımda</span><span lang="en">About</span></p>
+  <p class="state scrub" lang="tr">Video kurguyu grafik tasarımla birleştiren bir <em>görsel anlatıcıyım:</em> haber ve sosyal medya videoları, canlı yayın grafikleri, basılı yayın tasarımı ve kurumsal kimlik.</p>
+  <p class="state scrub" lang="en">A <em>visual storyteller</em> who brings video editing and graphic design together: news and social media video, live broadcast graphics, print design and brand identity.</p>
   <div class="about">
-  <h2><span lang="tr">Hakkımda</span><span lang="en">About me</span><small lang="tr">Kurgu masasının başındaki hikâye anlatıcısı</small><small lang="en">A storyteller at the edit desk</small></h2>
+  <h2><span lang="tr">Kurgu masasının başındaki <em>hikâye anlatıcısı</em></span><span lang="en">A <em>storyteller</em> at the edit desk</span></h2>
   <div>
   <div lang="tr">
-    <p>Video kurguyu grafik tasarımla birleştiren bir görsel anlatıcıyım: haber ve sosyal medya videoları, canlı yayın grafikleri, basılı yayın tasarımı ve kurumsal kimlik.</p>
     <p>Evrensel Gazetesi'nde 5 yıla yakın süredir video kurgu ve post-prodüksiyon süreçlerini uçtan uca yürütüyorum. 1.000'den fazla projede DaVinci Resolve ve Adobe Premiere Pro ile kurgu, ses miksajı, renk ve görüntü iyileştirme, altyazı ve farklı platformlara uygun çıktı hazırlama işlerini üstlendim; hikâye anlatımını merkeze alarak yaratıcı fikirleri güçlü kurgulara dönüştürdüm.</p>
     <p>Grafik tarafında Adobe InDesign ile günlük gazete sayfa mizanpajı hazırladım; Photoshop, Illustrator ve Canva ile grafik ve kurumsal kimlik çalışmaları üretiyor, kurumsal web siteleri tasarlıyorum. Detay odaklı, ekip çalışmasına yatkın ve yeni anlatım biçimlerine açık biri olarak yayın standartlarına uygun, izleyicide duygusal etki bırakan içerikler hazırlıyorum.</p>
   </div>
   <div lang="en">
-    <p>A visual storyteller who brings video editing and graphic design together: news and social media video, live broadcast graphics, print design and brand identity.</p>
     <p>For nearly five years at Evrensel Gazetesi I have run video editing and post-production end to end. Across more than 1,000 projects I have handled editing, audio mixing, colour and image enhancement, subtitling and multi-platform delivery in DaVinci Resolve and Adobe Premiere Pro, turning creative ideas into compelling stories with storytelling at the centre.</p>
     <p>On the design side I built daily newspaper page layouts in Adobe InDesign and create graphics and brand identity work in Photoshop, Illustrator and Canva, as well as designing corporate websites. Detail-oriented, collaborative and open to new forms of storytelling, I produce broadcast-ready content that leaves an emotional impact on viewers.</p>
   </div>
@@ -410,7 +481,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 </div></section>
 
 <section class="band alt-bg" id="yetenekler"><div class="wrap">
-  <h2><span lang="tr">Yetenekler ve hizmetler</span><span lang="en">Skills &amp; services</span><small lang="tr">Neler yapıyorum, hangi araçlarla</small><small lang="en">What I do, and the tools I use</small></h2>
+  <p class="kick"><b>02</b><span lang="tr">Yetenekler ve hizmetler</span><span lang="en">Skills &amp; services</span></p>
+  <h2><span lang="tr">Neler yapıyorum, <em>hangi araçlarla</em></span><span lang="en">What I do, <em>and the tools I use</em></span></h2>
   <div class="svc">
     <a class="sv" href="#video-kurgu"><span class="n tc">01</span>
       <h3><span lang="tr">Video kurgu ve post-prodüksiyon</span><span lang="en">Video editing &amp; post-production</span></h3>
@@ -459,7 +531,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 </div></section>
 
 <section class="band" id="deneyim"><div class="wrap">
-  <h2><span lang="tr">Deneyim</span><span lang="en">Experience</span></h2>
+  <p class="kick"><b>03</b><span lang="tr">Deneyim</span><span lang="en">Experience</span></p>
+  <h2><span lang="tr">Evrensel'de 5 yıla yakın, <em>1.000'den fazla proje</em></span><span lang="en">Nearly five years at Evrensel, <em>1,000+ projects</em></span></h2>
   <div class="tl" aria-label="Kariyer zaman çizelgesi / Career timeline">
     <div class="tlh"><span><b lang="tr">Kariyer zaman çizelgesi</b><b lang="en">Career timeline</b></span><span lang="tr">Her klip bir görev · kırmızı çizgi bugün</span><span lang="en">Each clip is a role · red line is today</span></div>
     <div class="tls"><div class="grid" id="grid"></div></div>
@@ -524,7 +597,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 </div></section>
 
 <section class="band alt-bg" id="egitim"><div class="wrap">
-  <h2><span lang="tr">Eğitim</span><span lang="en">Education</span></h2>
+  <p class="kick"><b>04</b><span lang="tr">Eğitim</span><span lang="en">Education</span></p>
+  <h2><span lang="tr">Radyo, Televizyon ve <em>Sinema</em></span><span lang="en">Radio, Television and <em>Cinema</em></span></h2>
   <div class="edu">
     <div class="card"><span class="tc">2016 – 2021</span><h3>Kocaeli Üniversitesi</h3><p lang="tr">İletişim Fakültesi · Radyo, Televizyon ve Sinema</p><p lang="en">Faculty of Communication · Radio, Television and Cinema</p><p>Kocaeli</p></div>
     <div class="card"><span class="tc">2011 – 2015</span><h3>Handan Hayrettin Yelkikanat Anadolu Teknik Lisesi</h3><p lang="tr">Web Tasarım</p><p lang="en">Web Design</p><p>Maltepe, İstanbul</p></div>
@@ -532,7 +606,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 </div></section>
 
 <section class="band" id="calismalar"><div class="wrap">
-  <h2><span lang="tr">Çalışmalar</span><span lang="en">Selected work</span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
+  <p class="kick"><b>05</b><span lang="tr">Çalışmalar</span><span lang="en">Work</span></p>
+  <h2><span lang="tr">Seçili <em>işler</em></span><span lang="en">Selected <em>work</em></span><small lang="tr">Görsellere tıklayın, büyük hâli açılır</small><small lang="en">Click any image to view it full size</small></h2>
   <div class="wcat" role="navigation" aria-label="Çalışma kategorileri / Work categories">
     <a href="#showreel">Showreel</a>
     <a href="#video-kurgu"><span lang="tr">Video kurgu</span><span lang="en">Video editing</span></a>
@@ -548,7 +623,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
     <div class="wh"><h3>Showreel<span class="co"><span lang="tr">1:52 · Evrensel Gazetesi</span><span lang="en">1:52 · Evrensel newspaper</span></span></h3>
       <p lang="tr">Kurguladığım belgesel, saha röportajı, stüdyo programı ve haber işlerinden bir seçki.</p><p lang="en">A selection of documentaries, field interviews, studio shows and news pieces I edited.</p></div>
     <div class="reel">
-    <video controls preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
+    <button class="rp" type="button"><span class="pb" aria-hidden="true"></span><span class="rpt"><b lang="tr">Showreel'i izle</b><b lang="en">Watch the showreel</b><span class="tc">01:52</span></span></button>
+    <video preload="none" playsinline poster="video/showreel-kapak.jpg" width="1920" height="1080" aria-label="Hasan Can Bilici showreel">
       <source src="video/showreel.mp4" type="video/mp4">
     </video>
     </div>
@@ -675,7 +751,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 
 <section class="band contact" id="iletisim"><div class="wrap cgrid">
   <div>
-    <h2><span lang="tr">Birlikte bir şey kurgulayalım</span><span lang="en">Let’s cut something together</span></h2>
+    <p class="kick"><b>06</b><span lang="tr">İletişim</span><span lang="en">Contact</span></p>
+    <h2><span lang="tr">Birlikte bir şey <em>kurgulayalım</em></span><span lang="en">Let’s cut <em>something together</em></span></h2>
     <p lang="tr">Video kurgu, canlı yayın grafikleri, grafik tasarım ya da kurumsal kimlik işleri için bana e-posta veya LinkedIn üzerinden ulaşabilirsiniz.</p>
     <p lang="en">For video editing, broadcast graphics, graphic design or brand identity work, reach me by email or on LinkedIn.</p>
   </div>
@@ -813,11 +890,14 @@ const prog=document.querySelector(".prog");
 const onScroll=()=>{const m=root.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 const navA=[...document.querySelectorAll(".links a")];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("main section[id], body > section[id]").forEach(s=>spy.observe(s));
+const secs=navA.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+let spyT=false;const spy=()=>{spyT=false;let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s});
+  if(innerHeight+scrollY>=root.scrollHeight-4)cur=secs[secs.length-1];
+  navA.forEach(a=>a.classList.toggle("on",!!cur&&a.getAttribute("href")=="#"+cur.id))};
+addEventListener("scroll",()=>{if(!spyT){spyT=true;requestAnimationFrame(spy)}},{passive:true});spy();
 
 /* reveal on scroll, staggered within each batch */
-const sel="section h2, .about p, .about .extra, .sv, .sk .card, .kw h3, .kw li, .tl, .job, .edu .card, .wcat, .wg .wh, .wcl, .w, .v, .reel, .credit, .contact .clist, .contact p";
+const sel="section .kick, section h2,.about p, .about .extra, .sv, .sk .card, .kw h3, .kw li, .tl, .job, .edu .card, .wcat, .wg .wh, .wcl, .w, .v, .reel, .credit, .contact .clist, .contact p";
 const items=[...document.querySelectorAll(sel)];
 if(!still){
   items.forEach(el=>el.classList.add("rv"));
@@ -838,7 +918,7 @@ document.querySelectorAll(".sk, .tl").forEach(el=>still?el.classList.add("in"):o
 if(!still)document.querySelectorAll(".stats b").forEach(b=>{
   setTimeout(()=>{const txt=b.textContent,m=txt.match(/[\d.]+/);if(!m)return;const target=+m[0].replace(/\./g,""),pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},450)});
+    const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:1650)});
 
 /* marquee: drifts on its own, speeds up with scrolling, only runs while visible */
 const mq=document.querySelector(".mq");
@@ -850,6 +930,33 @@ if(mq){
     vel*=.92;x-=(still?0:.6)+Math.min(vel,30);if(half&&-x>=half)x+=half;t.style.transform=`translate3d(${x}px,0,0)`;if(run)raf=requestAnimationFrame(loop)};
   new IntersectionObserver(([e])=>{run=e.isIntersecting&&!still;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(loop)}).observe(mq);
 }
+
+/* slate intro: the timecode runs while the bar fills (the exit itself is pure CSS) */
+const intro=document.getElementById("intro");
+if(intro&&!root.classList.contains("seen")){const t=intro.querySelector(".in-tc"),t0=performance.now();
+  const p=n=>String(n).padStart(2,"0");
+  const run=now=>{const f=Math.min(Math.floor((now-t0)/40),25);t.textContent=`00:00:${p(Math.floor(f/25))}:${p(f%25)}`;if(now-t0<1100)requestAnimationFrame(run)};requestAnimationFrame(run);
+  setTimeout(()=>intro.remove(),2400)}
+
+/* statement lights up word by word with the scroll */
+const scrubs=[...document.querySelectorAll(".scrub")];
+const wrapWords=el=>{[...el.childNodes].forEach(n=>{
+  if(n.nodeType==3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement("span");s.className="wd";s.textContent=w;f.append(s)}});n.replaceWith(f)}
+  else if(n.nodeType==1)wrapWords(n)})};
+if(!still){scrubs.forEach(wrapWords);
+  let ticking=false;
+  const paint=()=>{ticking=false;scrubs.forEach(el=>{const r=el.getBoundingClientRect();if(!r.height||r.bottom<-50||r.top>innerHeight+50)return;
+    const prog=Math.min(Math.max((innerHeight*.88-r.top)/(r.height+innerHeight*.42),0),1);const ws=el.querySelectorAll(".wd"),lit=prog*ws.length*1.12;
+    ws.forEach((w,i)=>{w.style.opacity=(.16+.84*Math.min(Math.max(lit-i,0),1)).toFixed(2)})})};
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}},{passive:true});
+  addEventListener("resize",paint);document.getElementById("l-tr").addEventListener("click",()=>setTimeout(paint));document.getElementById("l-en").addEventListener("click",()=>setTimeout(paint));paint()}
+
+/* showreel: our own play card first, the native controls once it is running */
+{const reel=document.querySelector(".reel"),v=reel&&reel.querySelector("video"),b=reel&&reel.querySelector(".rp");
+ if(v){b.addEventListener("click",()=>{v.play().catch(()=>{})});
+   v.addEventListener("play",()=>{reel.classList.add("playing");v.controls=true});
+   const lbl=()=>b.setAttribute("aria-label",en()?"Play the showreel, 1 minute 52 seconds":"Showreel'i oynat, 1 dakika 52 saniye");lbl();
+   document.getElementById("l-tr").addEventListener("click",lbl);document.getElementById("l-en").addEventListener("click",lbl)}}
 
 if(fine&&!still){
   /* hero key light + monitor tilt */
