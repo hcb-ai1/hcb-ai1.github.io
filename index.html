@@ -380,14 +380,8 @@ dialog#lb::backdrop{background:rgba(0,0,0,.88)}
 @media(max-width:700px){.acc-th{display:none}.acc>summary{grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:22px 2px}.acc-x{width:46px;height:46px}.acc-x::before,.acc-x::after{width:18px}}
 @media(prefers-reduced-motion:reduce){.acc::details-content{transition:none}}
 
-/* copy buttons: black label, check-mark burst */
+/* copy buttons */
 .ci button{width:44px;height:44px;min-height:0;padding:0;justify-content:center;flex:none;transition:transform .15s,background .2s}.ci button:hover{transform:translateY(-2px)}.ci button:active{transform:scale(.92)}.ci button svg{width:22px;height:22px;fill:none;stroke:#111;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ci button .cp rect:last-child{fill:var(--y)}.ci button .ok{display:none;stroke-width:2.6}.ci button.done .cp{display:none}.ci button.done .ok{display:block}.ci button.err{background:var(--rec)}
-.burst{position:fixed;z-index:120;width:0;height:0;pointer-events:none}
-.burst svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:var(--y);padding:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:pop .8s cubic-bezier(.2,.9,.2,1.2) forwards}
-.burst path{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:tick .35s .12s ease-out forwards}
-.burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--y);transform:rotate(var(--a)) translateX(0);animation:spark .65s cubic-bezier(.2,.7,.2,1) forwards}
-.contact .burst i,.burst i:nth-child(odd){background:#111}
-.burst i:nth-child(odd){background:#fff}
 @keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.15);opacity:1}55%{transform:scale(1)}100%{transform:scale(1) translateY(-16px);opacity:0}}
 @keyframes tick{to{stroke-dashoffset:0}}
 @keyframes spark{0%{transform:rotate(var(--a)) translateX(10px) scale(1);opacity:1}100%{transform:rotate(var(--a)) translateX(46px) scale(.2);opacity:0}}
@@ -981,12 +975,8 @@ document.getElementById("play-reel").addEventListener("click",e=>{e.preventDefau
 
 /* copy email */
 /* a check mark pops where the copy happened */
-const burst=(x,y)=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=document.createElement("div");b.className="burst";b.style.left=x+"px";b.style.top=y+"px";
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'+Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg"></i>`).join("");
-  document.body.appendChild(b);setTimeout(()=>b.remove(),900)};
 document.querySelectorAll(".ci button[data-copy]").forEach(cb=>cb.addEventListener("click",async e=>{const en=root.dataset.l=="en";
-  try{await navigator.clipboard.writeText(cb.dataset.copy);cb.classList.add("done");cb.setAttribute("aria-label",en?"Copied":"Kopyalandı");
-    const r=cb.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)}
+  try{await navigator.clipboard.writeText(cb.dataset.copy);cb.classList.add("done");cb.setAttribute("aria-label",en?"Copied":"Kopyalandı");}
   catch(err){cb.classList.add("err");const a=cb.parentElement.querySelector("a");if(a){const g=getSelection();g.removeAllRanges();const rg=document.createRange();rg.selectNodeContents(a);g.addRange(rg)}}
   setTimeout(()=>{cb.classList.remove("done","err");cb.setAttribute("aria-label",cb.dataset[en?"en":"tr"])},1600)}));
 const ciLang=()=>document.querySelectorAll(".ci button[data-copy]").forEach(b=>{const t=b.dataset[root.dataset.l=="en"?"en":"tr"];b.title=t;b.setAttribute("aria-label",t)});ciLang();new MutationObserver(ciLang).observe(root,{attributes:true,attributeFilter:["data-l"]});
