@@ -20,6 +20,9 @@
 <meta property="og:site_name" content="Hasan Can Bilici">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hasancanbilici.com/">
+<link rel="alternate" hreflang="tr" href="https://hasancanbilici.com/?lang=tr">
+<link rel="alternate" hreflang="en" href="https://hasancanbilici.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://hasancanbilici.com/">
 <meta name="theme-color" content="#151515">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -554,6 +557,41 @@ html{scroll-padding-top:84px}
 .v .play{transition:transform .3s}
 @keyframes vscrub{to{width:100%}}
 @media(prefers-reduced-motion:reduce){.v button.yt:hover .vs i{animation:none;width:35%}.v button.yt:hover img{transform:none}}
+
+/* availability dot: green = open to work */
+.hk .dot{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.55);animation-name:pulseg}
+@keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.btn svg,.cvb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* highlights bento */
+.feat h2{margin-bottom:clamp(22px,3vw,34px)}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(180px,19vw,260px));gap:12px}
+.fc{position:relative;display:block;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#0c0c0c;color:#fff;text-decoration:none;isolation:isolate}
+.f1{grid-column:span 2;grid-row:span 2}.f2{grid-column:span 2}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.f3 img{object-position:50% 0}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.94));z-index:0}
+.ft{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-direction:column;gap:3px;padding:clamp(14px,1.8vw,22px)}
+.ft small{font:600 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin-bottom:4px}
+.ft b{font-size:clamp(16px,1.7vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.f1 .ft b{font-size:clamp(20px,2.6vw,34px)}
+.ft em{font-style:normal;font-size:13.5px;color:#cfcfca}
+.fa{position:absolute;top:14px;right:14px;z-index:1;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--y);color:#111;font-style:normal;font-weight:800;transform:scale(.6) rotate(-45deg);opacity:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.fc:hover img,.fc:focus-visible img{transform:scale(1.06)}
+.fc:hover .fa,.fc:focus-visible .fa{transform:none;opacity:1}
+.fc:hover{border-color:var(--y)}
+.fc:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(170px,44vw,240px)}.f1{grid-column:span 2;grid-row:span 1}.f2{grid-column:span 2}.fa{opacity:1;transform:none;width:34px;height:34px}}
+
+/* role line in each work group */
+.role-l{margin-top:10px!important;font-size:14px;color:var(--ink)}
+.role-l b{font:600 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#111;background:var(--y);padding:4px 7px;border-radius:4px;margin-right:8px;vertical-align:1px}
+
+/* contact: résumé row */
+.ci .cvl{font-weight:700;text-decoration:none}.ci .cvl span{font-size:16px;color:var(--ink)}.ci .cvl:hover span{color:var(--y)}
+.ci .cvb{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:8px;background:var(--y);color:#111;transition:transform .15s}
+.ci .cvb:hover{transform:translateY(-2px);color:#111}
+.ci .cvb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -575,13 +613,13 @@ html{scroll-padding-top:84px}
 <header class="band" id="top"><div class="wrap">
   <div class="hero">
     <div>
-      <p class="kick hk"><i class="dot" aria-hidden="true"></i><span lang="tr">İstanbul · Türkiye</span><span lang="en">Istanbul · Türkiye</span></p>
+      <p class="kick hk"><i class="dot" aria-hidden="true"></i><span lang="tr">Yeni iş fırsatlarına açık · İstanbul</span><span lang="en">Open to new roles · Istanbul, Türkiye</span></p>
       <h1><span>Hasan Can</span><span>Bilici</span></h1>
       <p class="role"><span lang="tr">Video Editör &amp; <em>Grafik Tasarımcı</em></span><span lang="en">Video Editor &amp; <em>Graphic Designer</em></span></p>
       <p class="lede"><span lang="tr">Video kurgu ve post-prodüksiyon, canlı yayın grafikleri, grafik tasarım ve kurumsal kimlik. Habercilikten markalara, hikâyeyi hem kurguda hem tasarımda net ve güçlü anlatan işler üretiyorum.</span><span lang="en">Video editing and post-production, live broadcast graphics, graphic design and brand identity. From the newsroom to brands, I make work that tells the story clearly and powerfully, in the edit and on the page.</span></p>
       <div class="cta">
         <a class="btn p" href="#showreel" id="play-reel">▶ <span lang="tr">Showreel'i izle</span><span lang="en">Watch showreel</span></a>
-        <a class="btn s" href="#calismalar"><span lang="tr">Çalışmalar</span><span lang="en">Work</span></a>
+        <a class="btn s cv" href="cv/HasanCanBilici_CV_TR.pdf" data-en="cv/HasanCanBilici_CV_EN.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span lang="tr">CV indir</span><span lang="en">Download CV</span></a>
         <a class="btn s" href="#iletisim"><span lang="tr">İletişime geç</span><span lang="en">Get in touch</span></a>
         <a class="btn s" href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -610,6 +648,17 @@ html{scroll-padding-top:84px}
     <li><a href="#net-yapi"><b>Net Yapı</b><small><span lang="tr">Kurumsal kimlik · Web sitesi</span><span lang="en">Brand identity · Website</span></small><i aria-hidden="true">→</i></a></li>
     <li><a href="#vaillant-market"><b>Vaillant Market</b><small><span lang="tr">Kurumsal kimlik · E-ticaret</span><span lang="en">Brand identity · E-commerce</span></small><i aria-hidden="true">→</i></a></li>
   </ul>
+</div></section>
+
+<section class="band feat" id="one-cikanlar" aria-labelledby="fh"><div class="wrap">
+  <p class="kick"><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></p>
+  <h2 id="fh"><span lang="tr">Bir bakışta <em>en iyi işler</em></span><span lang="en">The best work <em>at a glance</em></span></h2>
+  <div class="fg">
+    <a class="fc f1" href="#video-kurgu"><img src="img/work/yt-Wjvue5SxUSQ.jpg" alt="" loading="lazy"><span class="ft"><small><span lang="tr">Video kurgu</span><span lang="en">Video editing</span></small><b lang="tr">Haber ve açıklayıcı videolar</b><b lang="en">News and explainer videos</b><em>Evrensel · YouTube</em></span><i class="fa" aria-hidden="true">→</i></a>
+    <a class="fc f2" href="#vmix-overlay"><img src="img/work/vmix-tek-kamera-k.jpg" alt="" loading="lazy"><span class="ft"><small><span lang="tr">Canlı yayın</span><span lang="en">Live production</span></small><b lang="tr">vMix yayın grafikleri</b><b lang="en">vMix broadcast graphics</b><em lang="tr">Seçim 2023 canlı yayını</em><em lang="en">Election 2023 live stream</em></span><i class="fa" aria-hidden="true">→</i></a>
+    <a class="fc f3" href="#gazete-mizanpaj"><img src="img/work/gazete-1-sayfa-k.jpg" alt="" loading="lazy"><span class="ft"><small><span lang="tr">Basılı yayın</span><span lang="en">Print</span></small><b lang="tr">Gazete sayfa mizanpajı</b><b lang="en">Newspaper page layout</b><em>Evrensel Gazetesi</em></span><i class="fa" aria-hidden="true">→</i></a>
+    <a class="fc f4" href="#net-yapi"><img src="img/work/netyapi-genel-k.jpg" alt="" loading="lazy"><span class="ft"><small><span lang="tr">Kurumsal kimlik</span><span lang="en">Brand identity</span></small><b lang="tr">Kimlik ve web sitesi</b><b lang="en">Identity and website</b><em>Net Yapı</em></span><i class="fa" aria-hidden="true">→</i></a>
+  </div>
 </div></section>
 
 <section class="band" id="hakkimda"><div class="wrap">
@@ -778,7 +827,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="video-kurgu" data-cat="video">
     <summary class="wh"><h3><span lang="tr">Video kurgu · Haber ve açıklayıcı videolar</span><span lang="en">Video editing · News and explainer videos</span><span class="co"><span lang="tr">Evrensel Gazetesi YouTube kanalı</span><span lang="en">Evrensel newspaper YouTube channel</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Evrensel'in YouTube kanalı için kurguladığım haber, gündem ve açıklayıcı video örnekleri.</p><p lang="en">Examples of news, current-affairs and explainer videos I edited for Evrensel's YouTube channel.</p></div>
+    <div class="acc-d"><p lang="tr">Evrensel'in YouTube kanalı için kurguladığım haber, gündem ve açıklayıcı video örnekleri.</p><p lang="en">Examples of news, current-affairs and explainer videos I edited for Evrensel's YouTube channel.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Kurgu · ses miksajı · renk ve görüntü iyileştirme · altyazı · çıktı</span><span lang="en">Editing · audio mix · colour and image enhancement · subtitles · delivery</span></p></div>
     <div class="wgrid vids">
       <figure class="v"><button class="yt" data-id="Wjvue5SxUSQ"><img src="img/work/yt-Wjvue5SxUSQ.jpg" alt="Video kapağı: Rahmi Koç'un fıkrasında 57 yıllık yağma gizli" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Rahmi Koç’un fıkrasında 57 yıllık yağma gizli</b><br><a href="https://youtu.be/Wjvue5SxUSQ" target="_blank" rel="noopener"><span lang="tr">YouTube'da izle</span><span lang="en">Watch on YouTube</span> ↗</a></figcaption></figure>
       <figure class="v"><button class="yt" data-id="o6m-yHiwAtM"><img src="img/work/yt-o6m-yHiwAtM.jpg" alt="Video kapağı: NATO'nun 77'nci kuruluş yıl dönümünde: İşte NATO gerçekleri" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>NATO’nun 77’nci kuruluş yıl dönümünde: İşte NATO gerçekleri</b><br><a href="https://youtu.be/o6m-yHiwAtM" target="_blank" rel="noopener"><span lang="tr">YouTube'da izle</span><span lang="en">Watch on YouTube</span> ↗</a></figcaption></figure>
@@ -793,7 +842,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="vmix-overlay" data-cat="canli">
     <summary class="wh"><h3><span lang="tr">Canlı yayın grafikleri · vMix overlay tasarımı</span><span lang="en">Live broadcast graphics · vMix overlay design</span><span class="co"><span lang="tr">Evrensel YouTube canlı yayınları</span><span lang="en">Evrensel YouTube live streams</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Stüdyo ve uzaktan bağlantılı programlar için tasarlayıp vMix'te kurduğum kamera key düzenleri, çerçeveler, isim bantları ve seçim veri ekranları.</p><p lang="en">Camera key layouts, frames, name straps and election data screens I designed and built in vMix for studio and remote programmes.</p></div>
+    <div class="acc-d"><p lang="tr">Stüdyo ve uzaktan bağlantılı programlar için tasarlayıp vMix'te kurduğum kamera key düzenleri, çerçeveler, isim bantları ve seçim veri ekranları.</p><p lang="en">Camera key layouts, frames, name straps and election data screens I designed and built in vMix for studio and remote programmes.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Grafik tasarımı ve vMix kurulumu</span><span lang="en">Graphic design and vMix setup</span></p></div>
     <div class="wgrid g2">
       <figure class="w"><button data-full="img/work/vmix-tek-kamera.jpg"><img src="img/work/vmix-tek-kamera-k.jpg" alt="vMix tek kamera key: Seçim 2023 canlı yayını, solda il sonuçları, altta Türkiye geneli oy bandı" loading="lazy"></button><figcaption><b lang="tr">Tek kamera key</b><b lang="en">Single-camera key</b><br><span lang="tr">Seçim 2023 canlı yayını · anlık veri ekranlı</span><span lang="en">Election 2023 live stream · with live data panels</span> · <a href="https://www.youtube.com/watch?v=gkP8000rCQk" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
       <figure class="w"><button data-full="img/work/vmix-2li-kamera.jpg"><img src="img/work/vmix-2li-kamera-k.jpg" alt="vMix ikili kamera key: iki konuk yan yana, altın çerçeveli düzen" loading="lazy"></button><figcaption><b lang="tr">2'li kamera key</b><b lang="en">Two-camera key</b><br><span lang="tr">Yeni Hafta programı</span><span lang="en">Yeni Hafta programme</span> · <a href="https://www.youtube.com/watch?v=1yMgcpR6Avc" target="_blank" rel="noopener"><span lang="tr">Yayını izle</span><span lang="en">Watch</span> ↗</a></figcaption></figure>
@@ -806,7 +855,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="youtube-kapak" data-cat="yayin">
     <summary class="wh"><h3><span lang="tr">YouTube kapak tasarımları</span><span lang="en">YouTube thumbnail design</span><span class="co"><span lang="tr">Anatolian Soundworks YouTube kanalı</span><span lang="en">Anatolian Soundworks YouTube channel</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Anatolian Soundworks YouTube kanalındaki müzik videoları için 1920×1080 kapak görselleri: atmosfer, tipografi ve renk.</p><p lang="en">1920×1080 thumbnails for music videos on the Anatolian Soundworks YouTube channel: atmosphere, typography and colour.</p></div>
+    <div class="acc-d"><p lang="tr">Anatolian Soundworks YouTube kanalındaki müzik videoları için 1920×1080 kapak görselleri: atmosfer, tipografi ve renk.</p><p lang="en">1920×1080 thumbnails for music videos on the Anatolian Soundworks YouTube channel: atmosphere, typography and colour.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Kapak tasarımı</span><span lang="en">Thumbnail design</span></p></div>
     <div class="wgrid">
       <figure class="w"><button data-full="img/work/asw-nofa.jpg"><img src="img/work/asw-nofa-k.jpg" alt="NOFA, Anatolian Soundworks YouTube kapağı" loading="lazy"></button><figcaption><b>NOFA</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/asw-cum-cizire-baxceye.jpg"><img src="img/work/asw-cum-cizire-baxceye-k.jpg" alt="Çum Cizîrê Baxçeye, Anatolian Soundworks YouTube kapağı" loading="lazy"></button><figcaption><b>Çum Cizîrê Baxçeye</b></figcaption></figure>
@@ -818,7 +867,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="gazete-mizanpaj" data-cat="yayin">
     <summary class="wh"><h3><span lang="tr">Gazete sayfa mizanpajı</span><span lang="en">Newspaper page layout</span><span class="co">Evrensel Gazetesi</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Adobe InDesign ile hazırladığım günlük gazete sayfaları: birinci sayfa, kitap eki ve iç sayfa. Manşet hiyerarşisi, sütun düzeni, fotoğraf ve tipografi.</p><p lang="en">Daily newspaper pages I laid out in Adobe InDesign: the front page, the book supplement and an inside page. Headline hierarchy, column grid, photography and typography.</p></div>
+    <div class="acc-d"><p lang="tr">Adobe InDesign ile hazırladığım günlük gazete sayfaları: birinci sayfa, kitap eki ve iç sayfa. Manşet hiyerarşisi, sütun düzeni, fotoğraf ve tipografi.</p><p lang="en">Daily newspaper pages I laid out in Adobe InDesign: the front page, the book supplement and an inside page. Headline hierarchy, column grid, photography and typography.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Sayfa mizanpajı · Adobe InDesign</span><span lang="en">Page layout · Adobe InDesign</span></p></div>
     <div class="wgrid l3 np">
       <figure class="w"><button data-full="img/work/gazete-1-sayfa.jpg"><img src="img/work/gazete-1-sayfa-k.jpg" alt="Evrensel Gazetesi birinci sayfası: Öğretmen yok, evinize geri dönün manşeti" loading="lazy"></button><figcaption><b lang="tr">Birinci sayfa</b><b lang="en">Front page</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/gazete-kultur.jpg"><img src="img/work/gazete-kultur-k.jpg" alt="Evrensel Kitap eki kapak sayfası: Sverdlov, kentlerin sokaklarında gizlenenler" loading="lazy"></button><figcaption><b lang="tr">Kitap eki</b><b lang="en">Book supplement</b></figcaption></figure>
@@ -830,7 +879,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="yayin-tasarimi" data-cat="yayin">
     <summary class="wh"><h3><span lang="tr">Kapak tasarımları</span><span lang="en">Cover design</span><span class="co">Evrensel Gazetesi</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p></div>
+    <div class="acc-d"><p lang="tr">Basılı yayın için özel ek kapakları, yıl sonu almanak kapağı ve tam sayfa abonelik ilanı.</p><p lang="en">Special supplement covers, a year-end almanac cover and a full-page subscription ad for print.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Kapak ve ilan tasarımı</span><span lang="en">Cover and ad design</span></p></div>
     <div class="wgrid pt">
       <figure class="w"><button data-full="img/work/evrensel-ek-altin-koza-2025.jpg"><img src="img/work/evrensel-ek-altin-koza-2025-k.jpg" alt="Evrensel özel eki kapağı: 32. Uluslararası Adana Altın Koza Film Festivali, Adana'da film mevsimi; kamera üzerinde zeytin dalı tutan güvercin" loading="lazy"></button><figcaption><b lang="tr">Özel ek kapağı</b><b lang="en">Supplement cover</b><br><span lang="tr">32. Altın Koza Film Festivali · 18 Eylül 2025</span><span lang="en">32nd Golden Boll Film Festival · 18 Sep 2025</span></figcaption></figure>
       <figure class="w"><button data-full="img/work/evrensel-almanak-2023-kapak.jpg"><img src="img/work/evrensel-almanak-2023-kapak-k.jpg" alt="Evrensel Almanak 2023 kapağı: yırtık kâğıt kolajında yılın eylem ve deprem fotoğrafları" loading="lazy"></button><figcaption><b lang="tr">Almanak 2023 kapağı</b><b lang="en">Almanac 2023 cover</b><br><span lang="tr">Yıl sonu eki · 30 Aralık 2023</span><span lang="en">Year-end supplement · 30 Dec 2023</span></figcaption></figure>
@@ -843,7 +892,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="katalog" data-cat="yayin">
     <summary class="wh"><h3><span lang="tr">Katalog ve broşür tasarımı</span><span lang="en">Catalogue and brochure design</span><span class="co">Burmak Hidrolik · Net Isı Mühendislik</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Firma tanıtım sunumu, çok sayfalı ürün kataloğu ve tanıtım broşürü: kapak, içindekiler, ürün sayfaları ve teknik tablolar.</p><p lang="en">A company presentation, a multi-page product catalogue and a company brochure: cover, contents, product pages and technical tables.</p></div>
+    <div class="acc-d"><p lang="tr">Firma tanıtım sunumu, çok sayfalı ürün kataloğu ve tanıtım broşürü: kapak, içindekiler, ürün sayfaları ve teknik tablolar.</p><p lang="en">A company presentation, a multi-page product catalogue and a company brochure: cover, contents, product pages and technical tables.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Tasarım ve mizanpaj</span><span lang="en">Design and layout</span></p></div>
 
     <div class="wcl"><h4>Burmak Hidrolik</h4><p lang="tr">Firma tanıtım sunumu · 15 sayfa</p><p lang="en">Company presentation · 15 pages</p></div>
     <div class="wgrid l3">
@@ -875,7 +924,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="kurumsal-kimlik" data-cat="kimlik">
     <summary class="wh"><h3><span lang="tr">Kurumsal kimlik ve logo uygulamaları</span><span lang="en">Brand identity and logo applications</span><span class="co"><span lang="tr">3 marka</span><span lang="en">3 brands</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Logoların kartvizit, tabela, billboard ve ambalaj gibi basılı ve mekân uygulamaları (mockup).</p><p lang="en">The logos applied to business cards, signage, billboards and packaging (mockups).</p></div>
+    <div class="acc-d"><p lang="tr">Logoların kartvizit, tabela, billboard ve ambalaj gibi basılı ve mekân uygulamaları (mockup).</p><p lang="en">The logos applied to business cards, signage, billboards and packaging (mockups).</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Uygulama tasarımı ve mockup</span><span lang="en">Applications and mockups</span></p></div>
 
     <div class="wcl" id="burmak"><h4>Burmak Hidrolik</h4><p lang="tr">Hidrolik ve pnömatik tedarikçisi</p><p lang="en">Hydraulics and pneumatics supplier</p></div>
     <div class="wgrid sq">
@@ -914,7 +963,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="yapay-zeka" data-cat="ai">
     <summary class="wh"><h3><span lang="tr">Yapay zekâ ile görsel üretimi</span><span lang="en">AI image generation</span><span class="co">Midjourney</span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Ürün, doğa ve reklam fotoğrafı tarzında yapay zekâ ile üretilmiş görseller.</p><p lang="en">AI-generated images in product, landscape and advertising photography styles.</p></div>
+    <div class="acc-d"><p lang="tr">Ürün, doğa ve reklam fotoğrafı tarzında yapay zekâ ile üretilmiş görseller.</p><p lang="en">AI-generated images in product, landscape and advertising photography styles.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Görsel üretimi · Midjourney</span><span lang="en">Image generation · Midjourney</span></p></div>
     <div class="wgrid">
       <figure class="w"><button data-full="img/work/ai-aurora.jpg"><img src="img/work/ai-aurora-k.jpg" alt="Kuzey ışıkları altında buz üzerinde aydınlatılmış çadır" loading="lazy"></button><figcaption><b lang="tr">Kuzey ışıkları</b><b lang="en">Northern lights</b></figcaption></figure>
       <figure class="w"><button data-full="img/work/ai-cilek.jpg"><img src="img/work/ai-cilek-k.jpg" alt="Suya düşen çilek, yakın çekim" loading="lazy"></button><figcaption><b lang="tr">Çilek</b><b lang="en">Strawberry</b></figcaption></figure>
@@ -926,7 +975,7 @@ html{scroll-padding-top:84px}
   <details class="wg acc" id="web-tasarim" data-cat="web">
     <summary class="wh"><h3><span lang="tr">Web sitesi tasarımı</span><span lang="en">Website design</span><span class="co"><span lang="tr">2 kurumsal site · 1 e-ticaret</span><span lang="en">2 corporate sites · 1 e-commerce</span></span></h3><span class="acc-th" aria-hidden="true"></span><span class="acc-n"></span><span class="acc-x" aria-hidden="true"></span></summary>
     <div class="acc-b">
-    <div class="acc-d"><p lang="tr">Kurumsal ve e-ticaret siteleri: masaüstü, tam sayfa ve telefon görünümleri.</p><p lang="en">Corporate and e-commerce sites: desktop, full-page and mobile views.</p></div>
+    <div class="acc-d"><p lang="tr">Kurumsal ve e-ticaret siteleri: masaüstü, tam sayfa ve telefon görünümleri.</p><p lang="en">Corporate and e-commerce sites: desktop, full-page and mobile views.</p><p class="role-l"><b lang="tr">Rolüm</b><b lang="en">My role</b> <span lang="tr">Web sitesi tasarımı</span><span lang="en">Website design</span></p></div>
 
     <div class="wcl"><h4>Burmak Hidrolik</h4><p lang="tr">Ürün kataloğu, imalat ve marka sayfaları, mobil uyumlu arayüz</p><p lang="en">Product catalogue, manufacturing and brand pages, mobile-friendly interface</p></div>
     <div class="wgrid web">
@@ -966,6 +1015,7 @@ html{scroll-padding-top:84px}
   </div>
   <div class="clist">
     <div class="ci"><div><span lang="tr">E-posta</span><span lang="en">Email</span><a href="mailto:hasancanbilicii@gmail.com">hasancanbilicii@gmail.com</a></div><button data-copy="hasancanbilicii@gmail.com" data-tr="E-postayı kopyala" data-en="Copy email" aria-label="E-postayı kopyala" title="E-postayı kopyala"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="12.5" height="12.5" rx="3"/><rect x="3" y="8.5" width="12.5" height="12.5" rx="3"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
+    <div class="ci"><div><span lang="tr">Özgeçmiş</span><span lang="en">Résumé</span><a class="cvl" href="cv/HasanCanBilici_CV_TR.pdf" data-en="cv/HasanCanBilici_CV_EN.pdf" download><span lang="tr">CV indir (PDF)</span><span lang="en">Download CV (PDF)</span></a></div><a class="cvb" href="cv/HasanCanBilici_CV_TR.pdf" data-en="cv/HasanCanBilici_CV_EN.pdf" download aria-label="CV indir / Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
     <div class="ci"><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hasancanbilici" target="_blank" rel="noopener">linkedin.com/in/hasancanbilici</a></div><button data-copy="https://www.linkedin.com/in/hasancanbilici" data-tr="LinkedIn adresini kopyala" data-en="Copy LinkedIn link" aria-label="LinkedIn adresini kopyala" title="LinkedIn adresini kopyala"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="12.5" height="12.5" rx="3"/><rect x="3" y="8.5" width="12.5" height="12.5" rx="3"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
   </div>
 </div></section>
@@ -1143,6 +1193,11 @@ if(!still)document.querySelectorAll(".stats b").forEach(b=>{
     const t0=performance.now(),D=1400,fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
     const step=t=>{const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(Math.round(target*e))+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},root.classList.contains("seen")?450:3450)});
 
+
+/* CV links follow the page language */
+{const cvs=document.querySelectorAll("a[data-en]");cvs.forEach(a=>{a.dataset.tr=a.getAttribute("href")});
+ const cvLang=()=>cvs.forEach(a=>a.setAttribute("href",document.documentElement.dataset.l=="en"?a.dataset.en:a.dataset.tr));cvLang();
+ new MutationObserver(cvLang).observe(document.documentElement,{attributes:true,attributeFilter:["data-l"]})}
 
 /* works filter: chips with counts, matching rows slide in and open; "All" puts the rows back as they were */
 {const wf=document.querySelector(".wf");if(wf){
